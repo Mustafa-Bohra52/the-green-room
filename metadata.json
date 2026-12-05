@@ -1,0 +1,6 @@
+{
+  "name": "The Green Room — Crafted Green Spaces",
+  "description": "Hospitality-grade artificial greenery and sculptural planters engineered for Udaipur's climate and architectural spaces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

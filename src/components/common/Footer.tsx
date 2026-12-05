@@ -1,0 +1,199 @@
+import React, { useState } from "react";
+import { Send, MessageCircle, MapPin, Phone, Mail, Clock, Check, ArrowUpRight } from "lucide-react";
+import { CssLink } from "@/src/components/ui/skiper-ui/skiper40";
+
+interface FooterProps {
+  onOpen404: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim() && email.includes("@")) {
+      setSubscribed(true);
+    }
+  };
+
+  return (
+    <footer className="relative w-full bg-[#16261C] pt-20 pb-12 px-6 lg:px-12 text-[#EFEAE0] border-t border-[#A9803E]/20">
+      <div className="mx-auto max-w-7xl">
+        {/* Top Newsletter & Brand Statement Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-[#EFEAE0]/10">
+          {/* Brand Vision */}
+          <div className="lg:col-span-6 space-y-4">
+            <h3 className="font-serif text-3xl font-semibold text-[#EFEAE0]">
+              The Green Room
+            </h3>
+            <p className="text-xs uppercase tracking-widest text-[#A9803E]">
+              Crafted Green Spaces · Udaipur
+            </p>
+            <p className="text-sm text-[#E4DDCE]/80 max-w-md leading-relaxed font-light">
+              Hospitality-grade artificial greenery and hand-chiseled planters engineered to survive Rajasthan’s sun, dust, and arid heat. Furnishing homes, luxury resorts, and architectural studios.
+            </p>
+
+            <div className="pt-2">
+              <a
+                href="https://wa.me/912942428890?text=Hello%20The%20Green%20Room,%20I%20would%20like%20to%20enquire%20about%20greenery%20for%20my%20property%20in%20Udaipur"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1EBE5D] transition-colors shadow-md"
+              >
+                <MessageCircle className="size-4" />
+                <span>Chat with Udaipur Stylist on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Newsletter Signup */}
+          <div className="lg:col-span-6 flex flex-col justify-between">
+            <div>
+              <span className="text-xs uppercase tracking-wider text-[#A9803E] font-medium block">
+                The Botanical Dispatch
+              </span>
+              <h4 className="mt-1 font-serif text-xl text-[#EFEAE0]">
+                Receive private portfolio releases & design notes
+              </h4>
+              <p className="mt-1 text-xs text-[#E4DDCE]/70 leading-relaxed font-light">
+                Sent once a month. No promotional spam. Only styling guides for heritage and desert architecture.
+              </p>
+            </div>
+
+            <div className="mt-6">
+              {subscribed ? (
+                <div className="flex items-center gap-2 text-xs text-[#A9803E] bg-[#1F3327] p-3 rounded-lg border border-[#A9803E]/30">
+                  <Check className="size-4" />
+                  <span>You are subscribed to The Botanical Dispatch. Welcome.</span>
+                </div>
+              ) : (
+                <form onSubmit={handleSubscribe} className="flex gap-2">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email address"
+                    required
+                    className="flex-1 rounded-lg bg-[#1F3327] px-4 py-2.5 text-xs text-[#EFEAE0] border border-[#EFEAE0]/20 focus:border-[#A9803E] focus:outline-none placeholder:text-[#E4DDCE]/40"
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-lg bg-[#A9803E] px-5 py-2.5 text-xs font-medium text-white hover:bg-[#8F6A2E] transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
+                  >
+                    <span>Subscribe</span>
+                    <Send className="size-3" />
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Middle Navigation & Contact Links */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-12 border-b border-[#EFEAE0]/10 text-xs">
+          {/* Udaipur Showroom */}
+          <div className="space-y-3">
+            <span className="uppercase tracking-wider text-[#A9803E] font-medium block">
+              Udaipur Atelier & Showroom
+            </span>
+            <div className="flex items-start gap-2 text-[#E4DDCE]/80 leading-relaxed">
+              <MapPin className="size-4 text-[#A9803E] shrink-0 mt-0.5" />
+              <span>
+                7 Saheli Nagar, Near Fatehsagar Lake Road, Udaipur, Rajasthan 313001
+              </span>
+            </div>
+            <div className="flex items-center gap-2 text-[#E4DDCE]/80">
+              <Clock className="size-4 text-[#A9803E] shrink-0" />
+              <span>Monday – Saturday: 10:00 to 20:00</span>
+            </div>
+          </div>
+
+          {/* Contact Concierge */}
+          <div className="space-y-3">
+            <span className="uppercase tracking-wider text-[#A9803E] font-medium block">
+              Client Concierge
+            </span>
+            <div className="flex items-center gap-2 text-[#E4DDCE]/80">
+              <Phone className="size-4 text-[#A9803E] shrink-0" />
+              <span>+91 294 242 8890</span>
+            </div>
+            <div className="flex items-center gap-2 text-[#E4DDCE]/80">
+              <Mail className="size-4 text-[#A9803E] shrink-0" />
+              <span>concierge@thegreenroom.space</span>
+            </div>
+          </div>
+
+          {/* Quick Navigation */}
+          <div className="space-y-2">
+            <span className="uppercase tracking-wider text-[#A9803E] font-medium block">
+              Navigation
+            </span>
+            <ul className="space-y-1.5 text-[#E4DDCE]/80">
+              <li>
+                <a href="#story" className="hover:text-[#A9803E] transition-colors">
+                  Our Philosophy
+                </a>
+              </li>
+              <li>
+                <a href="#collection" className="hover:text-[#A9803E] transition-colors">
+                  Retail Specimen Collection
+                </a>
+              </li>
+              <li>
+                <a href="#hospitality" className="hover:text-[#A9803E] transition-colors">
+                  Commercial Fit-Outs
+                </a>
+              </li>
+              <li>
+                <a href="#guarantee" className="hover:text-[#A9803E] transition-colors">
+                  Udaipur Sun Guarantee
+                </a>
+              </li>
+              <li>
+                <button
+                  onClick={onOpen404}
+                  className="hover:text-[#A9803E] transition-colors text-left"
+                >
+                  Lost Plant (404 View)
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Guarantee & Licensing */}
+          <div className="space-y-2">
+            <span className="uppercase tracking-wider text-[#A9803E] font-medium block">
+              Standards & Integrity
+            </span>
+            <p className="text-[#E4DDCE]/70 leading-relaxed font-light">
+              Certified UV-50+ molecular resin. ISO 9001 material compliance. Hand-finished by local Rajasthan stone carvers.
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom Bar with Attribution Credit */}
+        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#E4DDCE]/60">
+          <div>
+            © {new Date().getFullYear()} The Green Room. All rights reserved. Crafted in Udaipur, India.
+          </div>
+
+          {/* Attribution credit for Skiper UI as specified in Step 1 */}
+          <div className="flex items-center gap-4">
+            <span className="text-[11px] text-[#E4DDCE]/50">
+              Interactive motion primitives adapted with attribution from{" "}
+              <a
+                href="https://skiper-ui.com"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#A9803E] hover:underline"
+              >
+                Skiper UI
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};

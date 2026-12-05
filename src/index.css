@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #16261c;
+  --color-moss: #1f3327;
+  --color-marble: #efeae0;
+  --color-limestone: #e4ddce;
+  --color-brass: #a9803e;
+  --color-brass-dark: #8f6a2e;
+  --color-ink: #22201c;
+
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #efeae0;
+    color: #22201c;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    font-feature-settings: "liga" 1, "dlig" 1;
+  }
+}
+
+/* Jharokha Arch Framing */
+.arch-frame {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}
+
+.arch-window {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  overflow: hidden;
+}
+
+/* Subtle brass sweep effect */
+.btn-brass-sweep {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-brass-sweep::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #a9803e;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-brass-sweep:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #efeae0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8bfad;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a9803e;
+}
