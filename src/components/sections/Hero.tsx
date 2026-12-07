@@ -54,7 +54,7 @@ export const Hero: React.FC<HeroProps> = ({ onShopClick, onEnquireClick }) => {
             className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#EFEAE0] leading-[1.1] tracking-tight"
             style={{ textWrap: "balance" }}
           >
-            Rooms that stay in bloom, whatever the season.
+            Rooms that stay in bloom, whatever the climate.
           </h1>
 
           {/* Positioning statement */}
