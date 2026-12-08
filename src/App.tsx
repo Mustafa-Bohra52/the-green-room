@@ -17,7 +17,8 @@ import { ShopTheRoom } from "@/src/components/sections/ShopTheRoom";
 import { Guarantee } from "@/src/components/sections/Guarantee";
 import { ProductGrid } from "@/src/components/sections/ProductGrid";
 import { HotelsAndStudios } from "@/src/components/sections/HotelsAndStudios";
-import { InstagramAndJournal } from "@/src/components/sections/InstagramAndJournal";
+import { InstagramFeed } from "@/src/components/sections/InstagramFeed";
+import { Journal } from "@/src/components/sections/Journal";
 import { Footer } from "@/src/components/common/Footer";
 import { CartDrawer } from "@/src/components/cart/CartDrawer";
 import { PropertyEnquiryModal } from "@/src/components/common/PropertyEnquiryModal";
@@ -104,11 +105,14 @@ export default function App() {
           {/* Section 8: Product grid (with hover reveal, Dialog quick-view, Skiper 76 close-up) */}
           <ProductGrid initialFilter={activeCategoryFilter} />
 
-          {/* Section 9: For Hotels & Studios (Skiper 73 infinite canvas + quote form) */}
+          {/* Section 9: Instagram Feed (live post/reel embeds + curated studio fallback) */}
+          <InstagramFeed />
+
+          {/* Section 10: For Hotels & Studios (Skiper 73 infinite canvas + quote form) */}
           <HotelsAndStudios />
 
-          {/* Section 10 & 11: Instagram Strip & Journal Preview */}
-          <InstagramAndJournal />
+          {/* Section 11: Journal Preview */}
+          <Journal />
         </main>
 
         {/* Section 12: Footer */}

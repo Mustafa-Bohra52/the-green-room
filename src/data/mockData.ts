@@ -51,6 +51,26 @@ export interface JournalPost {
   image: string;
 }
 
+export interface InstagramFeedPost {
+  id: string;
+  /**
+   * Paste any public Instagram post or reel URL here, e.g.:
+   * "https://www.instagram.com/p/SHORTCODE/" or "https://www.instagram.com/reel/SHORTCODE/"
+   * Leave empty to display the curated studio preview card until a post URL is linked.
+   */
+  embedUrl: string;
+  mediaType: "post" | "reel";
+  fallbackImage: string;
+  caption: string;
+  location: string;
+  featuredProduct?: string;
+}
+
+export const INSTAGRAM_PROFILE = {
+  handle: "@thegreenroom.space",
+  url: "https://www.instagram.com/thegreenroom.space/",
+};
+
 // Curated high-aesthetic collection using the user's authentic studio plant photography
 export const PRODUCTS: Product[] = [
   {
@@ -350,5 +370,68 @@ export const JOURNAL_POSTS: JournalPost[] = [
     excerpt:
       "Our lead stylist shares rules for framing natural lake daylight with sculptural branch silhouettes and hand-spun antique brass.",
     image: "/plants/post_1_1_2.png",
+  },
+];
+
+export const INSTAGRAM_FEED_POSTS: InstagramFeedPost[] = [
+  {
+    id: "ig-1",
+    embedUrl: "",
+    mediaType: "post",
+    fallbackImage: "/plants/post_1_1_1.png",
+    caption:
+      "Morning light catching the 2.1m Aravali Fiddle Leaf Fig in a Saheli Nagar salon. Zero watering, zero leaf drop.",
+    location: "Saheli Nagar, Udaipur",
+    featuredProduct: "The Aravali Fiddle Leaf Fig",
+  },
+  {
+    id: "ig-2",
+    embedUrl: "",
+    mediaType: "reel",
+    fallbackImage: "/plants/post_3_1_1.png",
+    caption:
+      "Installing the Pichola Olive Tree in spun antique brass overlooking Lake Pichola just before sunset.",
+    location: "Lake Pichola, Udaipur",
+    featuredProduct: "The Pichola Olive Tree",
+  },
+  {
+    id: "ig-3",
+    embedUrl: "",
+    mediaType: "post",
+    fallbackImage: "/plants/post_4_1_3.png",
+    caption:
+      "Cascading pothos and monstera foliage draped along sandstone archway moldings—no drip stains on heritage plaster.",
+    location: "Old City Haveli",
+    featuredProduct: "Fateh Sagar Trailing Pothos",
+  },
+  {
+    id: "ig-4",
+    embedUrl: "",
+    mediaType: "reel",
+    fallbackImage: "/plants/post_4_1_1.png",
+    caption:
+      "Unpacking the Mewar Strelitzia in fluted Italian travertine. Broad architectural fan leaves that never curl in AC.",
+    location: "Fateh Sagar Road",
+    featuredProduct: "Mewar Strelitzia (Bird of Paradise)",
+  },
+  {
+    id: "ig-5",
+    embedUrl: "",
+    mediaType: "post",
+    fallbackImage: "/plants/post_3_1_2.png",
+    caption:
+      "Hospitality courtyard fit-out in Udaipur with UV-60+ sun-shielded royal palms rated for 48°C afternoons.",
+    location: "Sajjangarh Foothills",
+    featuredProduct: "Lake Palace Royal Palm",
+  },
+  {
+    id: "ig-6",
+    embedUrl: "",
+    mediaType: "post",
+    fallbackImage: "/plants/product_statement_1.jpg",
+    caption:
+      "Deep split fenestrations of The Haveli Monstera casting late-afternoon shadows across Makrana marble.",
+    location: "The Green Room Atelier",
+    featuredProduct: "The Haveli Monstera Deliciosa",
   },
 ];
