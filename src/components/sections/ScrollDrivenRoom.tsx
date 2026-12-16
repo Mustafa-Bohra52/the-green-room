@@ -132,7 +132,9 @@ export const ScrollDrivenRoom: React.FC = () => {
               {/* Base Room (Stark architectural salon) */}
               <img
                 src="/plants/post_1_1_2.png"
-                alt="Architectural limestone room in Udaipur"
+                alt="Architectural limestone room in Udaipur styled with UV-tested artificial greenery"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover"
                 referrerPolicy="no-referrer"
               />

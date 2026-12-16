@@ -39,7 +39,9 @@ export const ShopTheRoom: React.FC = () => {
         <div className="relative h-[480px] sm:h-[620px] w-full arch-window overflow-hidden border-2 border-[#A9803E]/40 shadow-2xl bg-[#16261C]">
           <img
             src="/plants/post_3_1_1.png"
-            alt="Styling salon with architectural artificial plants and stone planters in Rajasthan"
+            alt="Styling salon with architectural artificial plants and stone planters in Udaipur, Rajasthan"
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover object-center"
             referrerPolicy="no-referrer"
           />
@@ -79,9 +81,9 @@ export const ShopTheRoom: React.FC = () => {
                         <span className="text-[10px] uppercase tracking-wider text-[#A9803E] font-medium block">
                           Featured In Scene
                         </span>
-                        <h4 className="font-serif text-base font-semibold text-[#16261C]">
+                        <h3 className="font-serif text-base font-semibold text-[#16261C]">
                           {product.name}
-                        </h4>
+                        </h3>
                       </div>
                       <span className="font-serif text-base font-medium text-[#16261C] tabular-nums">
                         {formatINR(product.price)}

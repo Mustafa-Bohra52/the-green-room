@@ -120,8 +120,9 @@ export const Skiper73InfiniteCanvas: React.FC<Skiper73Props> = ({
               <div className="relative h-64 w-full overflow-hidden bg-[#22201C]">
                 <img
                   src={item.image}
-                  alt={item.title}
+                  alt={`${item.title} — ${item.category} botanical installation in ${item.location}`}
                   loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   onError={(e) => {

@@ -19,6 +19,7 @@ import { ProductGrid } from "@/src/components/sections/ProductGrid";
 import { HotelsAndStudios } from "@/src/components/sections/HotelsAndStudios";
 import { InstagramFeed } from "@/src/components/sections/InstagramFeed";
 import { Journal } from "@/src/components/sections/Journal";
+import { FaqSection } from "@/src/components/sections/FaqSection";
 import { Footer } from "@/src/components/common/Footer";
 import { CartDrawer } from "@/src/components/cart/CartDrawer";
 import { PropertyEnquiryModal } from "@/src/components/common/PropertyEnquiryModal";
@@ -113,6 +114,9 @@ export default function App() {
 
           {/* Section 11: Journal Preview */}
           <Journal />
+
+          {/* Section 12: FAQ */}
+          <FaqSection />
         </main>
 
         {/* Section 12: Footer */}

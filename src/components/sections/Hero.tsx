@@ -108,7 +108,9 @@ export const Hero: React.FC<HeroProps> = ({ onShopClick, onEnquireClick }) => {
             <div className="relative h-[480px] sm:h-[580px] w-full arch-window border-4 border-[#A9803E]/40 shadow-2xl bg-[#1F3327] overflow-hidden">
               <img
                 src="/plants/post_1_1_1.png"
-                alt="Architectural salon in Udaipur with grand arched jharokha window styled with statement artificial fiddle leaf fig"
+                alt="Architectural salon in Udaipur with grand arched jharokha window styled with The Aravali Fiddle Leaf Fig in chiseled limestone"
+                fetchPriority="high"
+                decoding="sync"
                 className="h-full w-full object-cover object-center scale-105 transition-transform duration-1000 ease-out hover:scale-100"
                 referrerPolicy="no-referrer"
               />

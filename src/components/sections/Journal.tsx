@@ -43,8 +43,9 @@ export const Journal: React.FC = () => {
                   <div className="relative h-60 w-full arch-window overflow-hidden bg-[#16261C]">
                     <img
                       src={post.image}
-                      alt={post.title}
+                      alt={`${post.title} — The Green Room Udaipur editorial journal`}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";

@@ -1,31 +1,75 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Green Room — Crafted Green Spaces | Udaipur</title>
+    <title>The Green Room Udaipur | Artificial Plants &amp; Stone Planters</title>
     <meta
       name="description"
-      content="Hospitality-grade artificial greenery and hand-sculpted planters engineered to endure Udaipur's sun and architectural spaces. Crafted for heritage hotels, modern villas, and studios."
+      content="Hospitality-grade UV-50+ artificial trees, sculptural plants, and hand-chiseled Mewar stone planters in Udaipur. Built for 48°C sun, villas, and luxury hotels."
     />
-    
-    <!-- OpenGraph / Social Sharing -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="The Green Room" />
-    <meta property="og:title" content="The Green Room — Crafted Green Spaces" />
     <meta
-      property="og:description"
-      content="Rooms that stay in bloom, whatever the season. Hospitality-grade artificial greenery engineered for Rajasthan's heat and dust."
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="The Green Room — Crafted Green Spaces" />
-    <meta
-      name="twitter:description"
-      content="Bespoke botanical architecture for homes, hotels, cafés, and studios in Udaipur."
-    />
+    <meta name="author" content="The Green Room, Udaipur" />
     <meta name="theme-color" content="#16261C" />
 
-    <!-- Google Fonts: Fraunces (Display) + Work Sans (Body) -->
+    <!-- Canonical & Locale Alternates -->
+    <link rel="canonical" href="https://thegreenroom.space/" />
+    <link rel="alternate" hreflang="en-IN" href="https://thegreenroom.space/" />
+    <link rel="alternate" hreflang="x-default" href="https://thegreenroom.space/" />
+
+    <!-- Icons & Web Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Local Geo SEO Meta Tags (Udaipur, Rajasthan) -->
+    <meta name="geo.region" content="IN-RJ" />
+    <meta name="geo.placename" content="Udaipur" />
+    <meta name="geo.position" content="24.5854;73.7125" />
+    <meta name="ICBM" content="24.5854, 73.7125" />
+
+    <!-- OpenGraph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="The Green Room" />
+    <meta property="og:url" content="https://thegreenroom.space/" />
+    <meta
+      property="og:title"
+      content="The Green Room Udaipur | Hospitality-Grade Artificial Plants &amp; Stone Planters"
+    />
+    <meta
+      property="og:description"
+      content="Rooms that stay in bloom, whatever the climate. UV-50+ artificial greenery and hand-chiseled Mewar limestone planters engineered for Rajasthan’s sun, villas, and luxury hotels."
+    />
+    <meta property="og:image" content="https://thegreenroom.space/plants/post_1_1_1.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+    <meta
+      property="og:image:alt"
+      content="The Aravali Fiddle Leaf Fig in a chiseled Udaipur limestone planter beside an arched jharokha window"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://thegreenroom.space/" />
+    <meta
+      name="twitter:title"
+      content="The Green Room Udaipur | Artificial Plants &amp; Stone Planters"
+    />
+    <meta
+      name="twitter:description"
+      content="Bespoke UV-tested artificial greenery and Mewar stone planters for homes, heritage hotels, cafés, and studios in Udaipur."
+    />
+    <meta name="twitter:image" content="https://thegreenroom.space/plants/post_1_1_1.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Architectural salon in Udaipur styled with The Green Room statement artificial fiddle leaf fig"
+    />
+
+    <!-- Preload Hero LCP Image & Font Connections -->
+    <link rel="preload" as="image" href="/plants/post_1_1_1.png" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -33,45 +77,345 @@
       rel="stylesheet"
     />
 
-    <!-- Schema.org LocalBusiness JSON-LD for Udaipur -->
+    <!-- Structured Data: LocalBusiness, WebSite, Product Catalog, Journal & FAQPage -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "HomeGoodsStore",
-        "name": "The Green Room",
-        "slogan": "Crafted Green Spaces",
-        "description": "Premium hospitality-grade artificial greenery and sculptural planters engineered for Udaipur's climate and heritage architecture.",
-        "telephone": "+91 294 242 8890",
-        "email": "concierge@thegreenroom.space",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "7 Saheli Nagar, Near Fatehsagar Lake Road",
-          "addressLocality": "Udaipur",
-          "addressRegion": "Rajasthan",
-          "postalCode": "313001",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "24.5854",
-          "longitude": "73.7125"
-        },
-        "openingHoursSpecification": [
+        "@graph": [
           {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday"
+            "@type": ["HomeGoodsStore", "LocalBusiness"],
+            "@id": "https://thegreenroom.space/#organization",
+            "name": "The Green Room",
+            "alternateName": "The Green Room — Crafted Green Spaces",
+            "url": "https://thegreenroom.space/",
+            "logo": "https://thegreenroom.space/favicon.svg",
+            "image": [
+              "https://thegreenroom.space/plants/post_1_1_1.png",
+              "https://thegreenroom.space/plants/product_statement_1.jpg",
+              "https://thegreenroom.space/plants/post_3_1_1.png"
             ],
-            "opens": "10:00",
-            "closes": "20:00"
+            "slogan": "Crafted Green Spaces",
+            "description": "Premium hospitality-grade UV-50+ artificial greenery and hand-sculpted Mewar stone planters engineered for Udaipur's 48°C climate and heritage architecture.",
+            "telephone": "+91-294-242-8890",
+            "email": "concierge@thegreenroom.space",
+            "priceRange": "₹₹",
+            "currenciesAccepted": "INR",
+            "paymentAccepted": "Cash, Credit Card, UPI, Bank Transfer",
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Udaipur"
+              },
+              {
+                "@type": "State",
+                "name": "Rajasthan"
+              },
+              {
+                "@type": "Country",
+                "name": "India"
+              }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "7 Saheli Nagar, Near Fatehsagar Lake Road",
+              "addressLocality": "Udaipur",
+              "addressRegion": "Rajasthan",
+              "postalCode": "313001",
+              "addressCountry": "IN"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 24.5854,
+              "longitude": 73.7125
+            },
+            "hasMap": "https://maps.google.com/?q=24.5854,73.7125",
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday"
+                ],
+                "opens": "10:00",
+                "closes": "20:00"
+              }
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-294-242-8890",
+              "email": "concierge@thegreenroom.space",
+              "contactType": "customer service",
+              "areaServed": "IN",
+              "availableLanguage": ["English", "Hindi"]
+            },
+            "sameAs": [
+              "https://www.instagram.com/thegreenroom.space/",
+              "https://wa.me/912942428890"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://thegreenroom.space/#website",
+            "url": "https://thegreenroom.space/",
+            "name": "The Green Room — Crafted Green Spaces",
+            "inLanguage": "en-IN",
+            "publisher": {
+              "@id": "https://thegreenroom.space/#organization"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://thegreenroom.space/#webpage",
+            "url": "https://thegreenroom.space/",
+            "name": "The Green Room Udaipur | Artificial Plants & Stone Planters",
+            "description": "Hospitality-grade UV-50+ artificial trees, sculptural plants, and hand-chiseled Mewar stone planters in Udaipur.",
+            "inLanguage": "en-IN",
+            "isPartOf": {
+              "@id": "https://thegreenroom.space/#website"
+            },
+            "about": {
+              "@id": "https://thegreenroom.space/#organization"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://thegreenroom.space/plants/post_1_1_1.png"
+            }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://thegreenroom.space/#collection",
+            "name": "The Green Room Retail Botanical Collection",
+            "numberOfItems": 8,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "Product",
+                  "name": "The Haveli Monstera Deliciosa",
+                  "sku": "haveli-monstera-deliciosa",
+                  "category": "Sculptural Plants",
+                  "material": "RealTouch UV-50+ Polymer & Hand-Carved Mewar Sandstone",
+                  "image": "https://thegreenroom.space/plants/product_statement_1.jpg",
+                  "description": "Deeply perforated mature fenestrations cast striking architectural silhouettes across Rajasthani marble floors. Never yellows, droops, or sheds in high temperatures.",
+                  "brand": { "@id": "https://thegreenroom.space/#organization" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "INR",
+                    "price": "19800",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://thegreenroom.space/#collection"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "Product",
+                  "name": "The Royal Sanctuary Ficus",
+                  "sku": "royal-sanctuary-ficus",
+                  "category": "Statement Trees",
+                  "material": "UV-60+ Silk-Infused Polymer & Spun Antique Brass",
+                  "image": "https://thegreenroom.space/plants/product_statement_2.jpg",
+                  "description": "Architectural crown with rich emerald leaves paired with an antique brass cylinder. Designed for luxury hotel entrances and luxury residential foyers in Rajasthan.",
+                  "brand": { "@id": "https://thegreenroom.space/#organization" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "INR",
+                    "price": "24500",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://thegreenroom.space/#collection"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "Product",
+                  "name": "The Aravali Fiddle Leaf Fig",
+                  "sku": "aravali-fiddle-fig",
+                  "category": "Statement Trees",
+                  "material": "RealTouch UV-50+ Polymer & Chiseled Udaipur Limestone",
+                  "image": "https://thegreenroom.space/plants/post_1_1_1.png",
+                  "description": "Engineered with 48 individual broad leaves molded from an 80-year-old specimen. Internal steel armature holds its sculptural canopy permanently without drooping.",
+                  "brand": { "@id": "https://thegreenroom.space/#organization" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "INR",
+                    "price": "18400",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://thegreenroom.space/#collection"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "Product",
+                  "name": "The Pichola Olive Tree",
+                  "sku": "pichola-olive",
+                  "category": "Statement Trees",
+                  "material": "UV-50+ Bicolor Polymer & Hand-Spun Antique Brass",
+                  "image": "https://thegreenroom.space/plants/post_3_1_1.png",
+                  "description": "Serene composition of sage-green and silver-backed leaves accented with dark faux olives in a hand-spun antique brass vessel.",
+                  "brand": { "@id": "https://thegreenroom.space/#organization" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "INR",
+                    "price": "22800",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://thegreenroom.space/#collection"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "Product",
+                  "name": "Mewar Strelitzia (Bird of Paradise)",
+                  "sku": "mewar-birds-paradise",
+                  "category": "Architectural Palms",
+                  "material": "Anti-UV Matte Polymer & Fluted Travertine Urn",
+                  "image": "https://thegreenroom.space/plants/post_4_1_1.png",
+                  "description": "Subtle natural leaf slits mimic tropical weathering while keeping an open architectural silhouette in air-conditioned interiors.",
+                  "brand": { "@id": "https://thegreenroom.space/#organization" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "INR",
+                    "price": "16200",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://thegreenroom.space/#collection"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "item": {
+                  "@type": "Product",
+                  "name": "Fateh Sagar Trailing Pothos & Monstera",
+                  "sku": "fateh-trailing-pothos",
+                  "category": "Cascading Greenery",
+                  "material": "Waterproof Variegated Botanical Film & Terracotta-Limestone Urn",
+                  "image": "https://thegreenroom.space/plants/post_4_1_3.png",
+                  "description": "Over 120 variegated leaves cascading across 1.2m, crafted for high heritage arches and jharokha niches.",
+                  "brand": { "@id": "https://thegreenroom.space/#organization" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "INR",
+                    "price": "7800",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://thegreenroom.space/#collection"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "item": {
+                  "@type": "Product",
+                  "name": "Lake Palace Royal Palm",
+                  "sku": "lake-palace-palm",
+                  "category": "Outdoor Greenery",
+                  "material": "UV-60+ Fluoropolymer Fronds & Weathered Mewar Sandstone Basin",
+                  "image": "https://thegreenroom.space/plants/post_3_1_2.png",
+                  "description": "Regal outdoor-certified 2.5m palm engineered for poolside courtyards and blistering 48°C Rajasthan sun.",
+                  "brand": { "@id": "https://thegreenroom.space/#organization" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "INR",
+                    "price": "34500",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://thegreenroom.space/#collection"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "item": {
+                  "@type": "Product",
+                  "name": "Monstera Arcuata in Fluted Stone",
+                  "sku": "sculptural-monstera-arcuata",
+                  "category": "Sculptural Plants",
+                  "material": "Micro-Textured UV-50+ Polymer & Hand-Fluted Limestone",
+                  "image": "https://thegreenroom.space/plants/post_4_1_4.png",
+                  "description": "Deep fenestrated foliage wrapped along an organic moss column in hand-fluted Italian travertine limestone.",
+                  "brand": { "@id": "https://thegreenroom.space/#organization" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "INR",
+                    "price": "14900",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://thegreenroom.space/#collection"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://thegreenroom.space/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do The Green Room artificial plants fade in direct Udaipur sunlight?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Every botanical specimen is molded with UV-50+ or hospitality-grade UV-60+ molecular resin inhibitors tested to 48°C, backed by our 10-year Udaipur architectural anti-fade warranty."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are the Mewar stone and antique brass planters included in the price?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every specimen arrives pre-anchored in a weighted hand-carved Mewar sandstone, chiseled limestone, fluted travertine, or spun antique brass vessel with protective felt bases so floors remain scratch-free."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will these planters stain Makrana marble or teak floors?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Never. Because our trees require zero watering, there is no drainage runoff, calcium water-ring staining, soil overflow, or root mold on Makrana marble, Udaipur stone, or hardwood floors."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I clean desert dust off the foliage?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All leaves are treated with an anti-static dust-repelling finish. A light quarterly sweep with a dry microfiber cloth or damp wipe keeps the foliage crisp and natural."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you supply bulk artificial trees for heritage hotels and resorts across Rajasthan?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Our commercial division handles bulk hotel, palace resort, and design studio fit-outs across Udaipur and India, including CAD spatial clearances, custom stone chiseling, and tiered trade pricing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I visit The Green Room showroom in Udaipur before ordering?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Our atelier and showroom at 7 Saheli Nagar, Near Fatehsagar Lake Road, Udaipur is open Monday to Saturday from 10:00 to 20:00, or you can message our concierge on WhatsApp at +91 294 242 8890."
+                }
+              }
+            ]
           }
-        ],
-        "priceRange": "$$"
+        ]
       }
     </script>
   </head>
@@ -80,4 +424,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

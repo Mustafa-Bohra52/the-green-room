@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Send, MessageCircle, MapPin, Phone, Mail, Clock, Check, ArrowUpRight } from "lucide-react";
-import { CssLink } from "@/src/components/ui/skiper-ui/skiper40";
+import { Send, MessageCircle, MapPin, Phone, Mail, Clock, Check, Instagram, ArrowUpRight } from "lucide-react";
+import { INSTAGRAM_PROFILE } from "@/src/data/mockData";
 
 interface FooterProps {
   onOpen404: () => void;
@@ -24,9 +24,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-[#EFEAE0]/10">
           {/* Brand Vision */}
           <div className="lg:col-span-6 space-y-4">
-            <h3 className="font-serif text-3xl font-semibold text-[#EFEAE0]">
+            <h2 className="font-serif text-3xl font-semibold text-[#EFEAE0]">
               The Green Room
-            </h3>
+            </h2>
             <p className="text-xs uppercase tracking-widest text-[#A9803E]">
               Crafted Green Spaces · Udaipur
             </p>
@@ -34,15 +34,24 @@ export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
               Hospitality-grade artificial greenery and hand-chiseled planters engineered to survive Rajasthan’s sun, dust, and arid heat. Furnishing homes, luxury resorts, and architectural studios.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-3">
               <a
                 href="https://wa.me/912942428890?text=Hello%20The%20Green%20Room,%20I%20would%20like%20to%20enquire%20about%20greenery%20for%20my%20property%20in%20Udaipur"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1EBE5D] transition-colors shadow-md"
               >
                 <MessageCircle className="size-4" />
                 <span>Chat with Udaipur Stylist on WhatsApp</span>
+              </a>
+              <a
+                href={INSTAGRAM_PROFILE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#EFEAE0]/25 bg-[#1F3327] px-4 py-2.5 text-xs font-medium text-[#EFEAE0] hover:border-[#A9803E] hover:text-[#A9803E] transition-colors"
+              >
+                <Instagram className="size-4 text-[#A9803E]" />
+                <span>{INSTAGRAM_PROFILE.handle}</span>
               </a>
             </div>
           </div>
@@ -53,9 +62,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
               <span className="text-xs uppercase tracking-wider text-[#A9803E] font-medium block">
                 The Botanical Dispatch
               </span>
-              <h4 className="mt-1 font-serif text-xl text-[#EFEAE0]">
+              <h3 className="mt-1 font-serif text-xl text-[#EFEAE0]">
                 Receive private portfolio releases & design notes
-              </h4>
+              </h3>
               <p className="mt-1 text-xs text-[#E4DDCE]/70 leading-relaxed font-light">
                 Sent once a month. No promotional spam. Only styling guides for heritage and desert architecture.
               </p>
@@ -99,9 +108,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
             </span>
             <div className="flex items-start gap-2 text-[#E4DDCE]/80 leading-relaxed">
               <MapPin className="size-4 text-[#A9803E] shrink-0 mt-0.5" />
-              <span>
-                7 Saheli Nagar, Near Fatehsagar Lake Road, Udaipur, Rajasthan 313001
-              </span>
+              <a
+                href="https://maps.google.com/?q=24.5854,73.7125"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#A9803E] transition-colors inline-flex items-start gap-1"
+              >
+                <span>
+                  7 Saheli Nagar, Near Fatehsagar Lake Road, Udaipur, Rajasthan 313001
+                </span>
+                <ArrowUpRight className="size-3.5 shrink-0 mt-0.5 text-[#A9803E]" />
+              </a>
             </div>
             <div className="flex items-center gap-2 text-[#E4DDCE]/80">
               <Clock className="size-4 text-[#A9803E] shrink-0" />
@@ -116,11 +133,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
             </span>
             <div className="flex items-center gap-2 text-[#E4DDCE]/80">
               <Phone className="size-4 text-[#A9803E] shrink-0" />
-              <span>+91 294 242 8890</span>
+              <a href="tel:+912942428890" className="hover:text-[#A9803E] transition-colors">
+                +91 294 242 8890
+              </a>
             </div>
             <div className="flex items-center gap-2 text-[#E4DDCE]/80">
               <Mail className="size-4 text-[#A9803E] shrink-0" />
-              <span>concierge@thegreenroom.space</span>
+              <a
+                href="mailto:concierge@thegreenroom.space"
+                className="hover:text-[#A9803E] transition-colors"
+              >
+                concierge@thegreenroom.space
+              </a>
             </div>
           </div>
 
@@ -148,6 +172,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
               <li>
                 <a href="#guarantee" className="hover:text-[#A9803E] transition-colors">
                   Udaipur Sun Guarantee
+                </a>
+              </li>
+              <li>
+                <a href="#instagram-feed" className="hover:text-[#A9803E] transition-colors">
+                  Instagram Gallery
+                </a>
+              </li>
+              <li>
+                <a href="#faq" className="hover:text-[#A9803E] transition-colors">
+                  Showroom &amp; UV FAQ
                 </a>
               </li>
               <li>
@@ -185,7 +219,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
               <a
                 href="https://skiper-ui.com"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-[#A9803E] hover:underline"
               >
                 Skiper UI

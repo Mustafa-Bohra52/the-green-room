@@ -36,6 +36,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[#16261C] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-[#EFEAE0] focus:ring-2 focus:ring-[#A9803E]"
+      >
+        Skip to main content
+      </a>
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-40 transition-all duration-300",
@@ -57,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
           </a>
 
           {/* Zone 2: 4-6 clean text navigation links */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 text-sm font-medium">
             <CssLink
               href="#story"
               className={isScrolled ? "text-[#16261C]" : "text-[#EFEAE0]"}

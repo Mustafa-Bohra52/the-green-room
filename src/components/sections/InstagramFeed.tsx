@@ -73,8 +73,9 @@ const FallbackPostCard: React.FC<{
         <div className="relative aspect-[4/5] w-full arch-window bg-[#16261C] border border-[#16261C]/10 overflow-hidden">
           <img
             src={post.fallbackImage}
-            alt={post.caption}
+            alt={`${post.featuredProduct ?? "The Green Room botanical installation"} — ${post.location}`}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             onError={(e) => {
               e.currentTarget.style.display = "none";
@@ -111,7 +112,7 @@ const FallbackPostCard: React.FC<{
         <a
           href={targetUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
           className="inline-flex items-center gap-1 font-medium text-[#A9803E] hover:text-[#16261C] transition-colors shrink-0"
         >
@@ -319,7 +320,7 @@ export const InstagramFeed: React.FC = () => {
             <a
               href={INSTAGRAM_PROFILE.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-[#16261C] px-5 py-2.5 text-xs font-medium text-[#EFEAE0] hover:bg-[#A9803E] transition-colors shadow-sm"
             >
               <Instagram className="size-3.5" />
@@ -393,7 +394,7 @@ export const InstagramFeed: React.FC = () => {
               <a
                 href={previewTargetUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#16261C] px-5 py-2 text-xs font-medium text-[#EFEAE0] hover:bg-[#A9803E] transition-colors"
               >
                 <Instagram className="size-3.5" />

@@ -66,6 +66,12 @@ export interface InstagramFeedPost {
   featuredProduct?: string;
 }
 
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export const INSTAGRAM_PROFILE = {
   handle: "@thegreenroom.space",
   url: "https://www.instagram.com/thegreenroom.space/",
@@ -433,5 +439,44 @@ export const INSTAGRAM_FEED_POSTS: InstagramFeedPost[] = [
       "Deep split fenestrations of The Haveli Monstera casting late-afternoon shadows across Makrana marble.",
     location: "The Green Room Atelier",
     featuredProduct: "The Haveli Monstera Deliciosa",
+  },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: "faq-1",
+    question: "Do The Green Room artificial plants fade in direct Udaipur sunlight?",
+    answer:
+      "No. Every botanical specimen is molded with UV-50+ or hospitality-grade UV-60+ molecular resin inhibitors tested to 48°C, backed by our 10-year Udaipur architectural anti-fade warranty.",
+  },
+  {
+    id: "faq-2",
+    question: "Are the Mewar stone and antique brass planters included in the price?",
+    answer:
+      "Yes. Every specimen arrives pre-anchored in a weighted hand-carved Mewar sandstone, chiseled limestone, fluted travertine, or spun antique brass vessel with protective felt bases so floors remain scratch-free.",
+  },
+  {
+    id: "faq-3",
+    question: "Will these planters stain Makrana marble or teak floors?",
+    answer:
+      "Never. Because our trees require zero watering, there is no drainage runoff, calcium water-ring staining, soil overflow, or root mold on Makrana marble, Udaipur stone, or hardwood floors.",
+  },
+  {
+    id: "faq-4",
+    question: "How do I clean desert dust off the foliage?",
+    answer:
+      "All leaves are treated with an anti-static dust-repelling finish. A light quarterly sweep with a dry microfiber cloth or damp wipe keeps the foliage crisp and natural.",
+  },
+  {
+    id: "faq-5",
+    question: "Do you supply bulk artificial trees for heritage hotels and resorts across Rajasthan?",
+    answer:
+      "Yes. Our commercial division handles bulk hotel, palace resort, and design studio fit-outs across Udaipur and India, including CAD spatial clearances, custom stone chiseling, and tiered trade pricing.",
+  },
+  {
+    id: "faq-6",
+    question: "Can I visit The Green Room showroom in Udaipur before ordering?",
+    answer:
+      "Yes. Our atelier and showroom at 7 Saheli Nagar, Near Fatehsagar Lake Road, Udaipur is open Monday to Saturday from 10:00 to 20:00, or you can message our concierge on WhatsApp at +91 294 242 8890.",
   },
 ];

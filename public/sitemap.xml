@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://thegreenroom.space/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://thegreenroom.space/plants/post_1_1_1.png</image:loc>
+      <image:title>The Aravali Fiddle Leaf Fig in Chiseled Udaipur Limestone</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://thegreenroom.space/plants/product_statement_1.jpg</image:loc>
+      <image:title>The Haveli Monstera Deliciosa in Hand-Carved Mewar Sandstone</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://thegreenroom.space/plants/product_statement_2.jpg</image:loc>
+      <image:title>The Royal Sanctuary Ficus in Spun Antique Brass</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://thegreenroom.space/plants/post_3_1_1.png</image:loc>
+      <image:title>The Pichola Olive Tree in Hand-Spun Antique Brass Planter</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://thegreenroom.space/plants/post_4_1_1.png</image:loc>
+      <image:title>Mewar Strelitzia Bird of Paradise in Fluted Travertine Urn</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://thegreenroom.space/plants/post_3_1_2.png</image:loc>
+      <image:title>Lake Palace Royal Palm in Weathered Mewar Sandstone Basin</image:title>
+    </image:image>
+  </url>
+</urlset>

@@ -149,9 +149,9 @@ export const HotelsAndStudios: React.FC = () => {
           {/* Left Column: Commercial Procurement Capabilities */}
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-2xl bg-[#1F3327] p-8 border border-[#A9803E]/20">
-              <h4 className="font-serif text-2xl text-[#EFEAE0]">
+              <h3 className="font-serif text-2xl text-[#EFEAE0]">
                 Commercial Capabilities
-              </h4>
+              </h3>
               <p className="mt-2 text-sm text-[#E4DDCE]/80 leading-relaxed font-light">
                 Designed for property managers, interior stylists, and hospitality architects who require permanent excellence.
               </p>

@@ -1,0 +1,18 @@
+{
+  "name": "The Green Room — Crafted Green Spaces",
+  "short_name": "The Green Room",
+  "description": "Hospitality-grade UV-50+ artificial greenery and hand-chiseled Mewar stone planters engineered for Udaipur homes, villas, and luxury hotels.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EFEAE0",
+  "theme_color": "#16261C",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

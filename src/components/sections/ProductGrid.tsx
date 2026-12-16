@@ -85,7 +85,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ initialFilter }) => {
             const isAdded = justAddedId === product.id;
 
             return (
-              <div
+              <article
                 key={product.id}
                 className="group relative flex flex-col justify-between rounded-2xl bg-[#EFEAE0] p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border border-[#16261C]/10 hover:border-[#A9803E]/50"
               >
@@ -97,8 +97,9 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ initialFilter }) => {
                   {/* Primary Image */}
                   <img
                     src={product.image}
-                    alt={product.name}
+                    alt={`${product.name} (${product.height}) in ${product.planter}`}
                     loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover transition-opacity duration-700 ease-out group-hover:opacity-0"
                     onError={(e) => {
@@ -109,8 +110,9 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ initialFilter }) => {
                   {/* Secondary / Hover Image Reveal */}
                   <img
                     src={product.hoverImage}
-                    alt={`${product.name} styling view`}
+                    alt={`${product.name} styled in an Udaipur interior`}
                     loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-105"
                     onError={(e) => {
@@ -201,7 +203,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ initialFilter }) => {
                     </button>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
