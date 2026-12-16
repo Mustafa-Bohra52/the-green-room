@@ -8,48 +8,60 @@ interface Stage {
   headline: string;
   description: string;
   plantAdded: string;
+  image: string;
+  badgeText: string;
 }
 
 const STAGES: Stage[] = [
   {
     id: 0,
-    label: "01. The Raw Space",
-    headline: "A stark limestone salon",
+    label: "01. Architectural Daylight",
+    headline: "Airy movement by sheer windows",
     description:
-      "Arched jharokha window with brilliant desert sunlight, but barren and echoing.",
-    plantAdded: "No greenery",
+      "Feathery chartreuse plumes soften tall sunlit glazing without obstructing natural views.",
+    plantAdded: "Architectural Foxtail Grass in Limestone",
+    image: "/plants/post_1_1_1.png",
+    badgeText: "Foxtail Grass anchored in Limestone",
   },
   {
     id: 1,
-    label: "02. The Anchor",
-    headline: "Corner Royal Palm placed",
+    label: "02. The Anchor Canopy",
+    headline: "Signature Ficus placed for height",
     description:
-      "A 2.5m structural palm commands the tall ceiling, breaking harsh right angles.",
-    plantAdded: "Lake Palace Royal Palm in Sandstone",
+      "A 2.3m emerald Ficus commands tall stone masonry walls with natural multi-branch poise.",
+    plantAdded: "The Signature Ficus Tree",
+    image: "/plants/post_4_1_3.png",
+    badgeText: "2.3m Signature Ficus Tree",
   },
   {
     id: 2,
-    label: "03. The Warmth",
-    headline: "Pichola Olive Tree introduced",
+    label: "03. Textural Contrast",
+    headline: "Broad tropical leaves against timber",
     description:
-      "Silvery foliage and spun antique brass vessel reflect soft afternoon warmth.",
-    plantAdded: "The Pichola Olive in Antique Brass",
+      "Glossy Alocasia and variegated Dieffenbachia introduce lush depth beside walnut and oak furnishings.",
+    plantAdded: "Broad-Leaf Alocasia in Sandstone",
+    image: "/plants/post_4_1_1.png",
+    badgeText: "Broad-Leaf Alocasia in Sandstone",
   },
   {
     id: 3,
-    label: "04. The Architecture",
-    headline: "Cascading vines drape the arch",
+    label: "04. Sculptural Pedestals",
+    headline: "Bird of Paradise in spun brass",
     description:
-      "Trailing vines soften the carved stone molding, drawing the eye upward.",
-    plantAdded: "Fateh Sagar Cascading Pothos",
+      "Hand-spun brushed brass bowls elevate bold tropical fronds atop fluted cream plinths.",
+    plantAdded: "Bird of Paradise in Spun Brass",
+    image: "/plants/product_statement_1.jpg",
+    badgeText: "Spun Brass Bowl on Fluted Plinth",
   },
   {
     id: 4,
-    label: "05. The Sanctuary",
+    label: "05. The Green Room Sanctuary",
     headline: "A room that stays in permanent bloom",
     description:
-      "Fully furnished. Zero wilting, zero watering, zero maintenance for decades.",
-    plantAdded: "Monstera Arcuata & Complete Styling",
+      "Sculptural Monstera Deliciosa in brushed brass—zero wilting, zero watering, zero maintenance.",
+    plantAdded: "Monstera Deliciosa in Spun Brass",
+    image: "/plants/product_statement_2.jpg",
+    badgeText: "Permanent Sanctuary · Zero Watering",
   },
 ];
 
@@ -129,75 +141,35 @@ export const ScrollDrivenRoom: React.FC = () => {
           {/* Visual Showcase: Layered Styled Room */}
           <div className="lg:col-span-8">
             <div className="relative h-[380px] sm:h-[500px] w-full arch-window overflow-hidden border-2 border-[#A9803E]/30 bg-[#1F3327] shadow-2xl">
-              {/* Base Room (Stark architectural salon) */}
-              <img
-                src="/plants/post_1_1_2.png"
-                alt="Architectural limestone room in Udaipur styled with UV-tested artificial greenery"
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover"
-                referrerPolicy="no-referrer"
-              />
+              {STAGES.map((stage) => (
+                <img
+                  key={stage.id}
+                  src={stage.image}
+                  alt={`${stage.plantAdded} — The Green Room Udaipur styling showcase`}
+                  loading="lazy"
+                  decoding="async"
+                  className={cn(
+                    "absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out",
+                    currentStage === stage.id ? "opacity-100" : "opacity-0 pointer-events-none"
+                  )}
+                  referrerPolicy="no-referrer"
+                />
+              ))}
 
-              {/* Stage 1 Overlay: Anchor Palm in corner */}
-              <div
-                className={cn(
-                  "absolute inset-0 transition-opacity duration-700 ease-out",
-                  currentStage >= 1 ? "opacity-100" : "opacity-0 pointer-events-none"
-                )}
-              >
-                <div className="absolute bottom-6 left-8 sm:bottom-12 sm:left-12 flex items-center gap-3 bg-[#16261C]/90 p-3 rounded-xl border border-[#A9803E]/40 backdrop-blur-md">
-                  <div className="size-3 rounded-full bg-[#A9803E] animate-ping" />
-                  <div className="text-xs">
-                    <span className="text-[#A9803E] block font-mono">STEP 01</span>
-                    <span className="font-serif text-[#EFEAE0]">2.5m Royal Palm anchored</span>
-                  </div>
-                </div>
-              </div>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#16261C]/75 via-transparent to-black/15" />
 
-              {/* Stage 2 Overlay: Pichola Olive Tree */}
-              <div
-                className={cn(
-                  "absolute inset-0 transition-opacity duration-700 ease-out",
-                  currentStage >= 2 ? "opacity-100" : "opacity-0 pointer-events-none"
+              {/* Active Stage Callout */}
+              <div className="absolute bottom-6 left-6 right-6 sm:right-auto flex items-center gap-3 bg-[#16261C]/90 px-4 py-3 rounded-xl border border-[#A9803E]/40 backdrop-blur-md">
+                {currentStage === STAGES.length - 1 ? (
+                  <Check className="size-4 text-[#A9803E] shrink-0" />
+                ) : (
+                  <div className="size-2.5 rounded-full bg-[#A9803E] animate-ping shrink-0" />
                 )}
-              >
-                <div className="absolute bottom-6 right-8 sm:bottom-12 sm:right-16 flex items-center gap-3 bg-[#16261C]/90 p-3 rounded-xl border border-[#A9803E]/40 backdrop-blur-md">
-                  <div className="size-3 rounded-full bg-[#A9803E] animate-ping" />
-                  <div className="text-xs">
-                    <span className="text-[#A9803E] block font-mono">STEP 02</span>
-                    <span className="font-serif text-[#EFEAE0]">Olive Tree in Antique Brass</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Stage 3 Overlay: Cascading Arch Greenery */}
-              <div
-                className={cn(
-                  "absolute inset-0 transition-opacity duration-700 ease-out",
-                  currentStage >= 3 ? "opacity-100" : "opacity-0 pointer-events-none"
-                )}
-              >
-                <div className="absolute top-10 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-[#16261C]/90 p-3 rounded-xl border border-[#A9803E]/40 backdrop-blur-md">
-                  <div className="size-3 rounded-full bg-[#A9803E] animate-ping" />
-                  <div className="text-xs">
-                    <span className="text-[#A9803E] block font-mono">STEP 03</span>
-                    <span className="font-serif text-[#EFEAE0]">Trailing Pothos across Archway</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Stage 4 Overlay: Full Sanctuary Completed */}
-              <div
-                className={cn(
-                  "absolute inset-0 transition-opacity duration-700 ease-out",
-                  currentStage >= 4 ? "opacity-100" : "opacity-0 pointer-events-none"
-                )}
-              >
-                <div className="absolute inset-0 bg-[#16261C]/30 backdrop-blur-[0.5px]" />
-                <div className="absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full bg-[#A9803E] px-6 py-2.5 text-xs font-semibold text-white shadow-xl flex items-center gap-2">
-                  <Check className="size-4" />
-                  <span>Permanent Sanctuary Completed · 0 Watering Required</span>
+                <div className="text-xs">
+                  <span className="text-[#A9803E] block font-mono">
+                    {active.label.toUpperCase()}
+                  </span>
+                  <span className="font-serif text-[#EFEAE0]">{active.badgeText}</span>
                 </div>
               </div>
 

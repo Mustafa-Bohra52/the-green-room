@@ -115,7 +115,7 @@ export const PropertyEnquiryModal: React.FC<PropertyEnquiryModalProps> = ({
                 rows={3}
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
-                placeholder="Tell us about the light, ceiling heights, or preferred species (e.g. 2.5m palms for terrace, olive trees for dining alcoves)..."
+                placeholder="Tell us about the light, ceiling heights, or preferred specimens (e.g. Signature Ficus for foyer, Monstera in spun brass for salon)..."
                 className="w-full rounded-lg bg-[#E4DDCE]/60 px-3.5 py-2.5 text-sm text-[#16261C] border border-[#16261C]/20 focus:border-[#A9803E] focus:outline-none"
               />
             </div>

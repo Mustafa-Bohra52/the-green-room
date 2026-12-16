@@ -118,12 +118,9 @@ export const Journal: React.FC = () => {
 
             <div className="space-y-4 text-sm text-[#22201C]/85 leading-relaxed font-light">
               <p>{readingPost.excerpt}</p>
-              <p>
-                In an arid climate like Rajasthan, the tension between historic sandstone architecture and tropical greenery has always existed. When live tropicals are imported into Udaipur, the high-chlorine municipal water and afternoon UV index quickly cause leaf necrosis and chalky mineral buildup on decorative planters.
-              </p>
-              <p>
-                By engineering UV-50+ polymer fronds and anchoring them into hand-sculpted local Mewar sandstone, designers achieve the serene softness of living flora without subjecting living plants to conditions they were never evolved to withstand.
-              </p>
+              {readingPost.paragraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
             </div>
 
             <div className="mt-6 pt-4 border-t border-[#16261C]/15 flex justify-end">

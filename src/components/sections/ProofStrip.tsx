@@ -4,9 +4,9 @@ const PROOF_CLAIMS = [
   "Zero watering required",
   "Never wilts or sheds",
   "Tested for Udaipur 48°C sun",
-  "Bulk orders for hotels & Havelis",
+  "Turnkey fit-outs for hotels & estates",
   "10-Year UV stability guarantee",
-  "Hand-chiseled limestone planters",
+  "Weighted stone & spun brass vessels",
   "Pollen-free & hypoallergenic",
   "Custom canopy articulation",
 ];

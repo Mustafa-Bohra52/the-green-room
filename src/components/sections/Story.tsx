@@ -27,20 +27,20 @@ export const Story: React.FC = () => {
               frequently crosses 45°C. The dust off the Aravalli hills settles onto foliage, and hard lake water leaves white calcium crusts on ceramic pots within weeks.
             </p>
             <p>
-              We watched heritage hotels along Lake Pichola and private villa owners constantly replace scorched fiddle figs and yellowing palms. Rooms designed to look serene were left with brittle twigs or drooping fronds whenever a caretaker took a weekend off.
+              We watched heritage hotels along Lake Pichola and private villa owners constantly replace scorched Ficus canopies and yellowing indoor tropicals. Rooms designed to look serene were left with brittle stems or drooping leaves whenever a caretaker took a weekend off.
             </p>
             <p>
-              The Green Room was started to solve this architectural problem permanently.
+              The Green Room was started in Udaipur to solve this architectural problem permanently.
             </p>
           </div>
 
           {/* Right Column: The Hospitality-Grade Standard */}
           <div className="lg:col-span-6 space-y-6 text-base sm:text-lg text-[#22201C]/85 leading-relaxed font-light">
             <p>
-              We partner with botanical sculptors to mold lifelike foliage from mature living specimens, infusing UV-protective polymers straight into the molecular resin.
+              We partner with botanical sculptors to mold lifelike Monstera, Alocasia, Ficus, and Bird of Paradise foliage from mature living specimens, infusing UV-protective polymers straight into the molecular resin.
             </p>
             <p>
-              Every tree is anchored in heavy hand-chiseled Mewar limestone or spun antique brass so it will not tip when summer cross-breezes rush through open jharokhas. No drip trays. No pest spray. No ruined teak flooring from leaking saucers.
+              Every tree and sculptural plant is anchored in heavy textured limestone, sandstone, or hand-spun brass vessels topped with smooth river pebbles. No drip trays. No pest spray. No ruined marble or teak flooring from leaking saucers.
             </p>
 
             <div className="pt-4 flex items-center gap-6">

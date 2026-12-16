@@ -161,7 +161,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
               </li>
               <li>
                 <a href="#collection" className="hover:text-[#A9803E] transition-colors">
-                  Retail Specimen Collection
+                  Botanical Specimen Collection
                 </a>
               </li>
               <li>
@@ -206,24 +206,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
           </div>
         </div>
 
-        {/* Bottom Bar with Attribution Credit */}
+        {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#E4DDCE]/60">
           <div>
             © {new Date().getFullYear()} The Green Room. All rights reserved. Crafted in Udaipur, India.
           </div>
 
-          {/* Attribution credit for Skiper UI as specified in Step 1 */}
           <div className="flex items-center gap-4">
             <span className="text-[11px] text-[#E4DDCE]/50">
-              Interactive motion primitives adapted with attribution from{" "}
-              <a
-                href="https://skiper-ui.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#A9803E] hover:underline"
-              >
-                Skiper UI
-              </a>
+              Architectural Greenery &amp; Signature Vessels · The Green Room Udaipur
             </span>
           </div>
         </div>

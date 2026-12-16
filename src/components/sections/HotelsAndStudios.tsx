@@ -6,57 +6,57 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 const HOSPITALITY_GALLERY: CanvasItem[] = [
   {
     id: "install-1",
-    title: "Lake Pichola Heritage Courtyard",
-    location: "Udaipur, Rajasthan",
-    category: "Heritage Hotel",
+    title: "Signature Ficus in Textured Limestone",
+    location: "Saheli Nagar, Udaipur",
+    category: "Boutique Hotel Lobby",
     aspect: "16:9",
-    image: "/plants/post_1_1_1.png",
-    tag: "18 Date Palms installed",
+    image: "/plants/post_4_1_3.png",
+    tag: "2.3m UV-60+ Ficus canopy",
   },
   {
     id: "install-2",
-    title: "Fateh Garh Cliffside Dining Suite",
-    location: "Sajjangarh Hill Road",
-    category: "Luxury Resort",
+    title: "Monstera Deliciosa in Spun Brass",
+    location: "Lake Pichola Suite",
+    category: "Luxury Salon",
     aspect: "4:3",
-    image: "/plants/post_3_1_1.png",
-    tag: "High wind-load rated",
+    image: "/plants/product_statement_2.jpg",
+    tag: "Fluted plinth pedestal",
   },
   {
     id: "install-3",
-    title: "Ambrai Ghat Private Haveli Residence",
-    location: "Old City, Udaipur",
-    category: "Private Estate",
+    title: "Broad-Leaf Alocasia Timber Lounge",
+    location: "Fateh Sagar Road, Udaipur",
+    category: "Private Residence",
     aspect: "16:9",
     image: "/plants/post_4_1_1.png",
-    tag: "Jharokha vine framing",
+    tag: "Sandstone pebble vessel",
   },
   {
     id: "install-4",
-    title: "Boutique Studio Salon",
-    location: "Saheli Nagar, Udaipur",
+    title: "Architectural Foxtail Grass Bay",
+    location: "Sukhadia Circle, Udaipur",
     category: "Design Atelier",
     aspect: "1:1",
-    image: "/plants/post_1_1_2.png",
-    tag: "Fluted travertine urns",
+    image: "/plants/post_1_1_1.png",
+    tag: "Sunlit window bay",
   },
   {
     id: "install-5",
-    title: "Poolside Sanctuary Veranda",
-    location: "Lake Badi Road",
-    category: "Wellness Retreat",
+    title: "Variegated Dieffenbachia Suite",
+    location: "Udaipur Hospitality Wing",
+    category: "Executive Lounge",
     aspect: "4:3",
-    image: "/plants/post_3_1_2.png",
-    tag: "100% Chlorine-immune",
+    image: "/plants/post_3_1_1.png",
+    tag: "Speckled stone cylinder",
   },
   {
     id: "install-6",
-    title: "Executive Penthouse Boardroom",
-    location: "Sukhadia Circle",
-    category: "Corporate Headquarters",
+    title: "Bird of Paradise Brass Pedestal",
+    location: "The Green Room Gallery",
+    category: "Architectural Foyer",
     aspect: "16:9",
-    image: "/plants/post_4_1_4.png",
-    tag: "Acoustic leaf dampening",
+    image: "/plants/product_statement_1.jpg",
+    tag: "Hand-spun brass bowl",
   },
 ];
 
@@ -131,10 +131,10 @@ export const HotelsAndStudios: React.FC = () => {
         <div className="mb-16">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-serif text-xl text-[#EFEAE0]">
-              Past Architectural Installs (Interactive Canvas)
+              The Green Room Install Archive
             </h3>
             <span className="text-xs text-[#A9803E] font-mono">
-              VERIFIED UDAIPUR SITES
+              CURATED SPECIMEN GALLERY
             </span>
           </div>
 
@@ -184,8 +184,8 @@ export const HotelsAndStudios: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="size-4 text-[#A9803E] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-[#EFEAE0] block">Wholesale Tiered Pricing</strong>
-                    <span className="text-[#E4DDCE]/70">Volume discounts for projects requiring 10+ trees or complete property fit-outs.</span>
+                    <strong className="text-[#EFEAE0] block">Dedicated Project Procurement</strong>
+                    <span className="text-[#E4DDCE]/70">Custom fit-out planning for hospitality suites, lounges, and multi-room residences.</span>
                   </div>
                 </div>
               </div>
@@ -211,7 +211,7 @@ export const HotelsAndStudios: React.FC = () => {
                 </h3>
                 <p className="mt-3 text-sm text-[#E4DDCE]/80 max-w-md mx-auto leading-relaxed">
                   Thank you, {formData.contactName}. Our commercial design director in Udaipur will review your property details for{" "}
-                  <span className="text-[#A9803E] font-medium">{formData.propertyName}</span> and respond within one business day with material specifications and volume pricing.
+                  <span className="text-[#A9803E] font-medium">{formData.propertyName}</span> and respond within one business day with material specifications and project timelines.
                 </p>
                 <button
                   onClick={() => {
@@ -235,10 +235,10 @@ export const HotelsAndStudios: React.FC = () => {
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 <div>
                   <h3 className="font-serif text-2xl text-[#EFEAE0]">
-                    Request a bulk quote
+                    Request a project consultation
                   </h3>
                   <p className="mt-1 text-xs text-[#E4DDCE]/70">
-                    Receive volume tier pricing, CAD dimension sheets, and sample stone finishes.
+                    Receive custom procurement plans, CAD dimension sheets, and sample stone or brass finishes.
                   </p>
                 </div>
 
@@ -393,7 +393,7 @@ export const HotelsAndStudios: React.FC = () => {
                   className="w-full rounded-lg bg-[#A9803E] py-3 text-sm font-medium text-white hover:bg-[#8F6A2E] transition-all flex items-center justify-center gap-2 shadow-lg cursor-pointer"
                 >
                   <Send className="size-4" />
-                  <span>Request a bulk quote</span>
+                  <span>Submit Property Enquiry</span>
                 </button>
                 <div className="text-center text-[11px] text-[#E4DDCE]/60">
                   Concierge responds within 24 hours · NDA & trade terms provided
@@ -428,7 +428,7 @@ export const HotelsAndStudios: React.FC = () => {
               />
             </div>
             <div className="mt-4 text-xs text-[#E4DDCE]/80 leading-relaxed">
-              Installed with custom weighted limestone vessels to withstand Lake Pichola wind gusts. Zero watering or pruning required across 3 operational seasons.
+              Crafted with weighted limestone, sandstone, or spun brass vessels by The Green Room, Udaipur. Zero watering, shedding, or marble floor staining required.
             </div>
             <div className="mt-4 pt-3 border-t border-[#EFEAE0]/15 flex justify-end">
               <button

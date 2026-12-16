@@ -1,12 +1,11 @@
 import React, { useState } from "react";
-import { Plus, ShoppingBag, Check, Sparkles } from "lucide-react";
+import { Plus, BookmarkCheck, Check, Sparkles } from "lucide-react";
 import { Popover, PopoverTrigger, PopoverContent } from "@/src/components/ui/popover";
 import { HOTSPOTS_DATA, PRODUCTS } from "@/src/data/mockData";
-import { useCart } from "@/src/context/CartContext";
-import { formatINR } from "@/src/lib/utils";
+import { useEnquiry } from "@/src/context/EnquiryContext";
 
 export const ShopTheRoom: React.FC = () => {
-  const { addItem } = useCart();
+  const { addItem } = useEnquiry();
   const [addedId, setAddedId] = useState<string | null>(null);
 
   const handleAddHotspot = (productId: string) => {
@@ -28,18 +27,18 @@ export const ShopTheRoom: React.FC = () => {
             Interactive Scene
           </span>
           <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-[#EFEAE0]">
-            Shop the styled salon
+            Explore the styled salon
           </h2>
           <p className="mt-2 text-sm text-[#E4DDCE]/80 leading-relaxed font-light">
-            Every piece in this Udaipur villa salon is available to furnish your own property. Tap the brass pins to inspect botanicals and add directly to your bag.
+            Every specimen in this sunlit Udaipur salon is crafted to furnish your own property. Tap the brass pins to inspect foliage details and add pieces to your enquiry shortlist.
           </p>
         </div>
 
         {/* Lifestyle Scene with Interactive Hotspots */}
         <div className="relative h-[480px] sm:h-[620px] w-full arch-window overflow-hidden border-2 border-[#A9803E]/40 shadow-2xl bg-[#16261C]">
           <img
-            src="/plants/post_3_1_1.png"
-            alt="Styling salon with architectural artificial plants and stone planters in Udaipur, Rajasthan"
+            src="/plants/post_1_1_1.png"
+            alt="Sunlit salon styled by The Green Room with Architectural Foxtail Grass in limestone vessel and console foliage"
             loading="lazy"
             decoding="async"
             className="h-full w-full object-cover object-center"
@@ -85,8 +84,8 @@ export const ShopTheRoom: React.FC = () => {
                           {product.name}
                         </h3>
                       </div>
-                      <span className="font-serif text-base font-medium text-[#16261C] tabular-nums">
-                        {formatINR(product.price)}
+                      <span className="rounded-md bg-[#16261C]/10 px-2 py-0.5 text-[10px] font-mono text-[#16261C] shrink-0">
+                        {product.sunRating}
                       </span>
                     </div>
 
@@ -109,12 +108,12 @@ export const ShopTheRoom: React.FC = () => {
                         {addedId === product.id ? (
                           <>
                             <Check className="size-3.5 text-white" />
-                            <span>Added to Bag</span>
+                            <span>Shortlisted</span>
                           </>
                         ) : (
                           <>
-                            <ShoppingBag className="size-3.5" />
-                            <span>Add to cart</span>
+                            <BookmarkCheck className="size-3.5" />
+                            <span>Add to shortlist</span>
                           </>
                         )}
                       </button>
@@ -128,7 +127,7 @@ export const ShopTheRoom: React.FC = () => {
           {/* Bottom Scene Legend */}
           <div className="absolute bottom-6 left-6 rounded-xl bg-[#16261C]/85 px-4 py-2.5 text-xs text-[#EFEAE0] backdrop-blur-md border border-[#A9803E]/30 hidden sm:flex items-center gap-2">
             <span className="size-2 rounded-full bg-[#A9803E]" />
-            <span>Interactive Salon Styling · Lake Pichola Villa</span>
+            <span>The Green Room Styled Salon · Udaipur</span>
           </div>
         </div>
       </div>

@@ -70,7 +70,7 @@ export const Hero: React.FC<HeroProps> = ({ onShopClick, onEnquireClick }) => {
               variant="filled"
               className="rounded-md bg-[#A9803E] text-white hover:text-white"
             >
-              <span>Shop the collection</span>
+              <span>Explore the collection</span>
               <ArrowDown className="size-4" />
             </LinkBrassSweep>
 
@@ -107,8 +107,8 @@ export const Hero: React.FC<HeroProps> = ({ onShopClick, onEnquireClick }) => {
             {/* Architectural Arched Jharokha Window */}
             <div className="relative h-[480px] sm:h-[580px] w-full arch-window border-4 border-[#A9803E]/40 shadow-2xl bg-[#1F3327] overflow-hidden">
               <img
-                src="/plants/post_1_1_1.png"
-                alt="Architectural salon in Udaipur with grand arched jharokha window styled with The Aravali Fiddle Leaf Fig in chiseled limestone"
+                src="/plants/product_statement_2.jpg"
+                alt="Monstera Deliciosa in a hand-spun brushed brass bowl atop a fluted cream plinth by The Green Room, Udaipur"
                 fetchPriority="high"
                 decoding="sync"
                 className="h-full w-full object-cover object-center scale-105 transition-transform duration-1000 ease-out hover:scale-100"
@@ -122,15 +122,15 @@ export const Hero: React.FC<HeroProps> = ({ onShopClick, onEnquireClick }) => {
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-[#EFEAE0] backdrop-blur-md bg-[#16261C]/75 p-4 rounded-xl border border-[#A9803E]/30">
                 <div>
                   <div className="text-[11px] uppercase tracking-wider text-[#A9803E]">
-                    Lake Pichola Residence
+                    The Green Room Signature
                   </div>
                   <div className="font-serif text-lg text-[#EFEAE0]">
-                    The Aravali Fig & Fluted Stone
+                    Monstera Deliciosa in Spun Brass
                   </div>
                 </div>
                 <div className="text-right">
                   <span className="text-xs text-[#E4DDCE]/80 block">Sun test verified</span>
-                  <span className="font-mono text-xs text-[#A9803E]">3.5 Years Zero Fade</span>
+                  <span className="font-mono text-xs text-[#A9803E]">UV-50+ SunShield</span>
                 </div>
               </div>
             </div>

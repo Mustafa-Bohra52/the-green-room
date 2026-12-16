@@ -1,8 +1,7 @@
-import React, { useState } from "react";
-import { Eye, ShoppingBag, Check, Sparkles, Filter } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Eye, BookmarkCheck, Check, Sparkles } from "lucide-react";
 import { PRODUCTS, Product } from "@/src/data/mockData";
-import { useCart } from "@/src/context/CartContext";
-import { formatINR } from "@/src/lib/utils";
+import { useEnquiry } from "@/src/context/EnquiryContext";
 import {
   Dialog,
   DialogContent,
@@ -17,18 +16,23 @@ interface ProductGridProps {
 }
 
 export const ProductGrid: React.FC<ProductGridProps> = ({ initialFilter }) => {
-  const { addItem } = useCart();
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const { addItem } = useEnquiry();
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialFilter || "All");
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialFilter) {
+      setSelectedCategory(initialFilter);
+    }
+  }, [initialFilter]);
 
   const categories = [
     "All",
     "Statement Trees",
-    "Architectural Palms",
-    "Cascading Greenery",
-    "Outdoor Greenery",
     "Sculptural Plants",
+    "Indoor Greenery",
+    "Ornamental Grasses",
   ];
 
   const filteredProducts =
@@ -51,13 +55,13 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ initialFilter }) => {
           <div className="max-w-xl">
             <span className="text-xs uppercase tracking-widest text-[#A9803E] font-medium flex items-center gap-1.5">
               <Sparkles className="size-3.5" />
-              The Retail Collection
+              The Specimen Collection
             </span>
             <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-[#16261C]">
-              Architectural specimens for the home
+              Architectural botanicals by The Green Room
             </h2>
             <p className="mt-2 text-sm text-[#22201C]/80 leading-relaxed font-light">
-              Molded from living trees, anchored in weighted stone, and delivered fully styled to your doorstep in Udaipur or across India.
+              Molded from living flora, anchored in weighted limestone or spun brass vessels, and prepared to order at our Udaipur atelier.
             </p>
           </div>
 
@@ -169,21 +173,21 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ initialFilter }) => {
                     </div>
                   </div>
 
-                  {/* Price & Purchase Action */}
-                  <div className="mt-5 pt-3 border-t border-[#16261C]/10 flex items-center justify-between">
-                    <div>
-                      <span className="font-serif text-lg font-medium text-[#16261C] tabular-nums block">
-                        {formatINR(product.price)}
+                  {/* Vessel & Enquiry Action */}
+                  <div className="mt-5 pt-3 border-t border-[#16261C]/10 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <span className="text-xs font-medium text-[#16261C] block truncate">
+                        {product.height} · {product.room}
                       </span>
-                      <span className="text-[10px] text-[#22201C]/50 block">
-                        Includes stone planter
+                      <span className="text-[11px] text-[#22201C]/60 block">
+                        Includes signature planter
                       </span>
                     </div>
 
                     <button
                       onClick={(e) => handleAddToCart(product, e)}
-                      aria-label={`Add ${product.name} to cart`}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium transition-all ${
+                      aria-label={`Add ${product.name} to enquiry shortlist`}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium transition-all shrink-0 cursor-pointer ${
                         isAdded
                           ? "bg-[#A9803E] text-white"
                           : "bg-[#16261C] text-[#EFEAE0] hover:bg-[#1F3327] hover:text-[#A9803E]"
@@ -192,12 +196,12 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ initialFilter }) => {
                       {isAdded ? (
                         <>
                           <Check className="size-3.5 text-white" />
-                          <span>Added</span>
+                          <span>Shortlisted</span>
                         </>
                       ) : (
                         <>
-                          <ShoppingBag className="size-3.5" />
-                          <span>Add to bag</span>
+                          <BookmarkCheck className="size-3.5" />
+                          <span>Enquire</span>
                         </>
                       )}
                     </button>
@@ -236,11 +240,11 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ initialFilter }) => {
             {/* Dialog Footer Actions */}
             <div className="mt-6 pt-4 border-t border-[#16261C]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span className="font-serif text-2xl font-semibold text-[#16261C] tabular-nums">
-                  {formatINR(quickViewProduct.price)}
+                <span className="font-serif text-lg font-medium text-[#16261C] block">
+                  Includes {quickViewProduct.planter}
                 </span>
                 <span className="text-xs text-[#22201C]/60 block">
-                  Includes {quickViewProduct.planter}
+                  Custom heights &amp; vessel finishes available via Udaipur consultation
                 </span>
               </div>
 
@@ -250,10 +254,10 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ initialFilter }) => {
                     handleAddToCart(quickViewProduct);
                     setQuickViewProduct(null);
                   }}
-                  className="rounded-lg bg-[#16261C] px-6 py-3 text-sm font-medium text-[#EFEAE0] hover:bg-[#A9803E] hover:text-white transition-colors flex items-center gap-2"
+                  className="rounded-lg bg-[#16261C] px-6 py-3 text-sm font-medium text-[#EFEAE0] hover:bg-[#A9803E] hover:text-white transition-colors flex items-center gap-2 cursor-pointer"
                 >
-                  <ShoppingBag className="size-4" />
-                  <span>Add to bag · {formatINR(quickViewProduct.price)}</span>
+                  <BookmarkCheck className="size-4" />
+                  <span>Add to enquiry shortlist</span>
                 </button>
               </div>
             </div>

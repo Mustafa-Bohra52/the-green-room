@@ -5,7 +5,7 @@
 
 import React, { useEffect, useState } from "react";
 import Lenis from "lenis";
-import { CartProvider } from "@/src/context/CartContext";
+import { EnquiryProvider } from "@/src/context/EnquiryContext";
 import { LeafCursor } from "@/src/components/common/LeafCursor";
 import { Navbar } from "@/src/components/common/Navbar";
 import { Hero } from "@/src/components/sections/Hero";
@@ -21,7 +21,7 @@ import { InstagramFeed } from "@/src/components/sections/InstagramFeed";
 import { Journal } from "@/src/components/sections/Journal";
 import { FaqSection } from "@/src/components/sections/FaqSection";
 import { Footer } from "@/src/components/common/Footer";
-import { CartDrawer } from "@/src/components/cart/CartDrawer";
+import { EnquiryDrawer } from "@/src/components/enquiry/EnquiryDrawer";
 import { PropertyEnquiryModal } from "@/src/components/common/PropertyEnquiryModal";
 import { Custom404Modal } from "@/src/components/common/Custom404Modal";
 
@@ -65,12 +65,13 @@ export default function App() {
     }
   };
 
-  const handleSelectRoomCategory = (categoryId: string) => {
+  const handleSelectRoomCategory = (filterCategory: string) => {
+    setActiveCategoryFilter(filterCategory);
     scrollToSection("collection");
   };
 
   return (
-    <CartProvider>
+    <EnquiryProvider>
       <div className="relative min-h-screen bg-[#EFEAE0] text-[#22201C] font-sans selection:bg-[#A9803E] selection:text-white">
         {/* Custom Leaf-Shaped Cursor on Desktop */}
         <LeafCursor />
@@ -122,8 +123,8 @@ export default function App() {
         {/* Section 12: Footer */}
         <Footer onOpen404={() => setNotFoundOpen(true)} />
 
-        {/* Slide-in Sheet Cart Drawer */}
-        <CartDrawer />
+        {/* Slide-in Sheet Enquiry Shortlist Drawer */}
+        <EnquiryDrawer />
 
         {/* Property Enquiry Modal */}
         <PropertyEnquiryModal
@@ -140,6 +141,6 @@ export default function App() {
           }}
         />
       </div>
-    </CartProvider>
+    </EnquiryProvider>
   );
 }

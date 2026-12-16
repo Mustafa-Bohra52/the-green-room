@@ -1,30 +1,29 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { Product } from "@/src/data/mockData";
 
-export interface CartItem {
+export interface EnquiryItem {
   product: Product;
   quantity: number;
 }
 
-interface CartContextType {
-  items: CartItem[];
+interface EnquiryContextType {
+  items: EnquiryItem[];
   isOpen: boolean;
-  openCart: () => void;
-  closeCart: () => void;
+  openDrawer: () => void;
+  closeDrawer: () => void;
   addItem: (product: Product, quantity?: number) => void;
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
-  clearCart: () => void;
+  clearItems: () => void;
   totalCount: number;
-  subtotal: number;
 }
 
-const CartContext = createContext<CartContextType | undefined>(undefined);
+const EnquiryContext = createContext<EnquiryContextType | undefined>(undefined);
 
-export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [items, setItems] = useState<CartItem[]>(() => {
+export const EnquiryProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [items, setItems] = useState<EnquiryItem[]>(() => {
     try {
-      const saved = localStorage.getItem("tgr_cart");
+      const saved = localStorage.getItem("tgr_enquiry_shortlist");
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -34,14 +33,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     try {
-      localStorage.setItem("tgr_cart", JSON.stringify(items));
+      localStorage.setItem("tgr_enquiry_shortlist", JSON.stringify(items));
     } catch {
-      // ignore
+      // ignore storage quota errors
     }
   }, [items]);
 
-  const openCart = () => setIsOpen(true);
-  const closeCart = () => setIsOpen(false);
+  const openDrawer = () => setIsOpen(true);
+  const closeDrawer = () => setIsOpen(false);
 
   const addItem = (product: Product, quantity = 1) => {
     setItems((prev) => {
@@ -74,38 +73,33 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     );
   };
 
-  const clearCart = () => setItems([]);
+  const clearItems = () => setItems([]);
 
   const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = items.reduce(
-    (sum, item) => sum + item.product.price * item.quantity,
-    0
-  );
 
   return (
-    <CartContext.Provider
+    <EnquiryContext.Provider
       value={{
         items,
         isOpen,
-        openCart,
-        closeCart,
+        openDrawer,
+        closeDrawer,
         addItem,
         removeItem,
         updateQuantity,
-        clearCart,
+        clearItems,
         totalCount,
-        subtotal,
       }}
     >
       {children}
-    </CartContext.Provider>
+    </EnquiryContext.Provider>
   );
 };
 
-export const useCart = () => {
-  const context = useContext(CartContext);
+export const useEnquiry = () => {
+  const context = useContext(EnquiryContext);
   if (!context) {
-    throw new Error("useCart must be used within a CartProvider");
+    throw new Error("useEnquiry must be used within an EnquiryProvider");
   }
   return context;
 };

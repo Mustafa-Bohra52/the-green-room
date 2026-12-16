@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { ShoppingBag, Menu, X, ArrowUpRight } from "lucide-react";
-import { useCart } from "@/src/context/CartContext";
+import { BookmarkCheck, Menu, X, ArrowUpRight } from "lucide-react";
+import { useEnquiry } from "@/src/context/EnquiryContext";
 import { CssLink } from "@/src/components/ui/skiper-ui/skiper40";
 import { cn } from "@/src/lib/utils";
 
@@ -11,7 +11,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { openCart, totalCount } = useCart();
+  const { openDrawer, totalCount } = useEnquiry();
 
   useEffect(() => {
     let ticking = false;
@@ -111,10 +111,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
               <ArrowUpRight className="size-3.5" />
             </button>
 
-            {/* Shopping Bag Button with Tabular Badge */}
+            {/* Enquiry Shortlist Button with Tabular Badge */}
             <button
-              onClick={openCart}
-              aria-label={`Open shopping cart, ${totalCount} items`}
+              onClick={openDrawer}
+              aria-label={`Open enquiry shortlist, ${totalCount} specimens`}
               className={cn(
                 "relative flex items-center justify-center size-10 rounded-full transition-colors",
                 isScrolled
@@ -122,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
                   : "bg-white/10 hover:bg-white/20 text-[#EFEAE0]"
               )}
             >
-              <ShoppingBag className="size-4" />
+              <BookmarkCheck className="size-4" />
               {totalCount > 0 && (
                 <span className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-[#A9803E] text-[10px] font-semibold text-white tabular-nums shadow-sm">
                   {totalCount}
@@ -168,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
               onClick={() => setMobileMenuOpen(false)}
               className="hover:text-[#A9803E] transition-colors"
             >
-              Shop Collection
+              The Collection
             </a>
             <a
               href="#hospitality"

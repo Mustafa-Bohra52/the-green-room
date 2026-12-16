@@ -27,7 +27,7 @@ export const ShopByRoom: React.FC<ShopByRoomProps> = ({ onSelectCategory }) => {
               Architectural Context
             </span>
             <h2 className="mt-2 font-serif text-3xl sm:text-4xl text-[#16261C]">
-              Shop by room & setting
+              Curated by room &amp; setting
             </h2>
             <p className="mt-2 text-sm text-[#22201C]/80 leading-relaxed font-light">
               Each space in Rajasthan has its own light, breeze, and stone palette. Browse collections curated for specific architectural contexts.
@@ -61,7 +61,7 @@ export const ShopByRoom: React.FC<ShopByRoomProps> = ({ onSelectCategory }) => {
           {ROOM_CATEGORIES.map((category) => (
             <div
               key={category.id}
-              onClick={() => onSelectCategory(category.id)}
+              onClick={() => onSelectCategory(category.filterCategory)}
               className="group relative flex-none w-[280px] sm:w-[320px] snap-start cursor-pointer select-none"
             >
               {/* Arched Jharokha Image Container */}
