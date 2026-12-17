@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Building2, Send, CheckCircle2, ShieldCheck, PhoneCall, Sparkles } from "lucide-react";
 import { Skiper73InfiniteCanvas, CanvasItem } from "@/src/components/ui/skiper-ui/skiper73";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/src/components/ui/dialog";
+import { isValidEmail, isValidPhone, sanitizeTextInput } from "@/src/lib/security";
 
 const HOSPITALITY_GALLERY: CanvasItem[] = [
   {
@@ -83,23 +84,38 @@ export const HotelsAndStudios: React.FC = () => {
 
   const [errors, setErrors] = useState<Partial<QuoteFormData>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
   const [selectedCanvasItem, setSelectedCanvasItem] = useState<CanvasItem | null>(null);
 
   const validate = () => {
     const errs: Partial<QuoteFormData> = {};
-    if (!formData.propertyName.trim()) errs.propertyName = "Property name is required";
-    if (!formData.contactName.trim()) errs.contactName = "Contact person name is required";
-    if (!formData.email.trim() || !formData.email.includes("@"))
+    const propertyName = sanitizeTextInput(formData.propertyName, 120);
+    const contactName = sanitizeTextInput(formData.contactName, 100);
+    const email = sanitizeTextInput(formData.email, 254);
+    const phone = sanitizeTextInput(formData.phone, 24);
+
+    if (!propertyName) errs.propertyName = "Property name is required";
+    if (!contactName) errs.contactName = "Contact person name is required";
+    if (!isValidEmail(email))
       errs.email = "Valid professional email is required";
-    if (!formData.phone.trim() || formData.phone.length < 10)
-      errs.phone = "Valid 10-digit phone number is required";
+    if (!isValidPhone(phone))
+      errs.phone = "Valid phone number is required";
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (honeypot.trim() !== "") return;
     if (validate()) {
+      setFormData((prev) => ({
+        ...prev,
+        propertyName: sanitizeTextInput(prev.propertyName, 120),
+        contactName: sanitizeTextInput(prev.contactName, 100),
+        email: sanitizeTextInput(prev.email, 254),
+        phone: sanitizeTextInput(prev.phone, 24),
+        specifications: sanitizeTextInput(prev.specifications, 1000),
+      }));
       setIsSubmitted(true);
     }
   };
@@ -233,6 +249,18 @@ export const HotelsAndStudios: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="hospitality-website">Company Website</label>
+                  <input
+                    id="hospitality-website"
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
                 <div>
                   <h3 className="font-serif text-2xl text-[#EFEAE0]">
                     Request a project consultation
@@ -250,6 +278,7 @@ export const HotelsAndStudios: React.FC = () => {
                     </label>
                     <input
                       type="text"
+                      maxLength={120}
                       value={formData.propertyName}
                       onChange={(e) =>
                         setFormData({ ...formData, propertyName: e.target.value })
@@ -271,6 +300,7 @@ export const HotelsAndStudios: React.FC = () => {
                     </label>
                     <input
                       type="text"
+                      maxLength={100}
                       value={formData.contactName}
                       onChange={(e) =>
                         setFormData({ ...formData, contactName: e.target.value })
@@ -294,6 +324,7 @@ export const HotelsAndStudios: React.FC = () => {
                     </label>
                     <input
                       type="email"
+                      maxLength={254}
                       value={formData.email}
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
@@ -315,6 +346,7 @@ export const HotelsAndStudios: React.FC = () => {
                     </label>
                     <input
                       type="tel"
+                      maxLength={24}
                       value={formData.phone}
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
@@ -378,6 +410,7 @@ export const HotelsAndStudios: React.FC = () => {
                   </label>
                   <textarea
                     rows={3}
+                    maxLength={1000}
                     value={formData.specifications}
                     onChange={(e) =>
                       setFormData({ ...formData, specifications: e.target.value })

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Send, CheckCircle2, Phone, MapPin, Sparkles } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/src/components/ui/dialog";
+import { isValidPhone, sanitizeTextInput } from "@/src/lib/security";
 
 interface PropertyEnquiryModalProps {
   open: boolean;
@@ -16,10 +17,26 @@ export const PropertyEnquiryModal: React.FC<PropertyEnquiryModalProps> = ({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [details, setDetails] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [error, setError] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !phone) return;
+    if (honeypot.trim() !== "") return;
+    const cleanName = sanitizeTextInput(name, 100);
+    const cleanPhone = sanitizeTextInput(phone, 24);
+    if (!cleanName) {
+      setError("Please enter your name.");
+      return;
+    }
+    if (!isValidPhone(cleanPhone)) {
+      setError("Please enter a valid contact phone number.");
+      return;
+    }
+    setError("");
+    setName(cleanName);
+    setPhone(cleanPhone);
+    setDetails(sanitizeTextInput(details, 1000));
     setSubmitted(true);
   };
 
@@ -60,6 +77,18 @@ export const PropertyEnquiryModal: React.FC<PropertyEnquiryModalProps> = ({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="property-enquiry-website">Website</label>
+              <input
+                id="property-enquiry-website"
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
             <div>
               <label className="block text-xs uppercase tracking-wider text-[#22201C]/70 mb-1 font-medium">
                 Your Name *
@@ -67,6 +96,7 @@ export const PropertyEnquiryModal: React.FC<PropertyEnquiryModalProps> = ({
               <input
                 type="text"
                 required
+                maxLength={100}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Maharana Pratap / Ananya Singh"
@@ -82,6 +112,7 @@ export const PropertyEnquiryModal: React.FC<PropertyEnquiryModalProps> = ({
                 <input
                   type="tel"
                   required
+                  maxLength={24}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98290 XXXXX"
@@ -113,12 +144,19 @@ export const PropertyEnquiryModal: React.FC<PropertyEnquiryModalProps> = ({
               </label>
               <textarea
                 rows={3}
+                maxLength={1000}
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder="Tell us about the light, ceiling heights, or preferred specimens (e.g. Signature Ficus for foyer, Monstera in spun brass for salon)..."
                 className="w-full rounded-lg bg-[#E4DDCE]/60 px-3.5 py-2.5 text-sm text-[#16261C] border border-[#16261C]/20 focus:border-[#A9803E] focus:outline-none"
               />
             </div>
+
+            {error && (
+              <p className="text-xs text-red-700 font-medium" role="alert">
+                {error}
+              </p>
+            )}
 
             <div className="pt-2">
               <button

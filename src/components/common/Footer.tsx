@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Send, MessageCircle, MapPin, Phone, Mail, Clock, Check, Instagram, ArrowUpRight } from "lucide-react";
 import { INSTAGRAM_PROFILE } from "@/src/data/mockData";
+import { isValidEmail, sanitizeTextInput } from "@/src/lib/security";
 
 interface FooterProps {
   onOpen404: () => void;
@@ -8,11 +9,15 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
   const [email, setEmail] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim() && email.includes("@")) {
+    if (honeypot.trim() !== "") return;
+    const cleanEmail = sanitizeTextInput(email, 254);
+    if (isValidEmail(cleanEmail)) {
+      setEmail(cleanEmail);
       setSubscribed(true);
     }
   };
@@ -78,8 +83,21 @@ export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="flex gap-2">
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="newsletter-website">Website</label>
+                    <input
+                      id="newsletter-website"
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </div>
                   <input
                     type="email"
+                    maxLength={254}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"

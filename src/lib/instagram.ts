@@ -79,6 +79,7 @@ export function loadInstagramEmbedScript(): Promise<void> {
     script.id = "instagram-embed-script";
     script.src = "https://www.instagram.com/embed.js";
     script.async = true;
+    script.referrerPolicy = "no-referrer";
     script.onload = () => resolve();
     script.onerror = () => {
       embedScriptPromise = null;

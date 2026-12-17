@@ -138,7 +138,7 @@ const LiveInstagramEmbedCard: React.FC<{
     if (!container) return;
 
     setStatus("loading");
-    container.innerHTML = "";
+    container.replaceChildren();
 
     const blockquote = document.createElement("blockquote");
     blockquote.className = "instagram-media";
@@ -189,7 +189,7 @@ const LiveInstagramEmbedCard: React.FC<{
       cancelled = true;
       window.clearTimeout(timeoutId);
       observer.disconnect();
-      container.innerHTML = "";
+      container.replaceChildren();
     };
   }, [permalink]);
 

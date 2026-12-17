@@ -49,12 +49,12 @@ export const Hero: React.FC<HeroProps> = ({ onShopClick, onEnquireClick }) => {
             </span>
           </div>
 
-          {/* Headline: "Rooms that stay in bloom, whatever the season." */}
+          {/* Headline */}
           <h1
             className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#EFEAE0] leading-[1.1] tracking-tight"
             style={{ textWrap: "balance" }}
           >
-            Rooms that stay in bloom, whatever the Weather is.
+            Timeless greenery, crafted for architectural spaces.
           </h1>
 
           {/* Positioning statement */}
@@ -162,19 +162,6 @@ export const Hero: React.FC<HeroProps> = ({ onShopClick, onEnquireClick }) => {
           <Skiper59HeroCraftShowcase />
         </DialogContent>
       </Dialog>
-
-      <style>{`
-        @keyframes drawLeaf {
-          0% {
-            stroke-dashoffset: 200;
-            opacity: 0.2;
-          }
-          100% {
-            stroke-dashoffset: 0;
-            opacity: 1;
-          }
-        }
-      `}</style>
     </section>
   );
 };

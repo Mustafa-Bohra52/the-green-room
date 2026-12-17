@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Trash2, Plus, Minus, ArrowRight, ShieldCheck, CheckCircle2, BookmarkCheck } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/src/components/ui/sheet";
 import { useEnquiry } from "@/src/context/EnquiryContext";
+import { isValidPhone, sanitizeTextInput } from "@/src/lib/security";
 import confetti from "canvas-confetti";
 
 export const EnquiryDrawer: React.FC = () => {
@@ -12,10 +13,25 @@ export const EnquiryDrawer: React.FC = () => {
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerAddress, setCustomerAddress] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [formError, setFormError] = useState("");
 
   const handleSubmitEnquiry = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!customerName || !customerPhone || !customerAddress) return;
+    if (honeypot.trim() !== "") return;
+    const cleanName = sanitizeTextInput(customerName, 100);
+    const cleanPhone = sanitizeTextInput(customerPhone, 24);
+    const cleanAddress = sanitizeTextInput(customerAddress, 300);
+
+    if (!cleanName || !isValidPhone(cleanPhone) || !cleanAddress) {
+      setFormError("Please enter your name, a valid phone number, and your property address.");
+      return;
+    }
+
+    setFormError("");
+    setCustomerName(cleanName);
+    setCustomerPhone(cleanPhone);
+    setCustomerAddress(cleanAddress);
 
     confetti({
       particleCount: 70,
@@ -80,6 +96,18 @@ export const EnquiryDrawer: React.FC = () => {
             </div>
           ) : isSubmitting ? (
             <form onSubmit={handleSubmitEnquiry} className="py-6 space-y-4 text-left">
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="shortlist-website">Website</label>
+                <input
+                  id="shortlist-website"
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
               <div>
                 <span className="text-xs uppercase tracking-wider text-[#A9803E] font-medium block">
                   Property Details
@@ -96,6 +124,7 @@ export const EnquiryDrawer: React.FC = () => {
                 <input
                   type="text"
                   required
+                  maxLength={100}
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="e.g. Radhika Mehta"
@@ -110,6 +139,7 @@ export const EnquiryDrawer: React.FC = () => {
                 <input
                   type="tel"
                   required
+                  maxLength={24}
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="+91 98290 XXXXX"
@@ -124,12 +154,19 @@ export const EnquiryDrawer: React.FC = () => {
                 <textarea
                   rows={2}
                   required
+                  maxLength={300}
                   value={customerAddress}
                   onChange={(e) => setCustomerAddress(e.target.value)}
                   placeholder="Residence, Villa, or Hotel Name, Street, City"
                   className="w-full rounded-lg bg-[#E4DDCE]/60 px-3.5 py-2 text-sm text-[#16261C] border border-[#16261C]/20 focus:outline-none focus:border-[#A9803E]"
                 />
               </div>
+
+              {formError && (
+                <p className="text-xs text-red-700 font-medium" role="alert">
+                  {formError}
+                </p>
+              )}
 
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <button
