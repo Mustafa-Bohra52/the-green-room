@@ -74,13 +74,17 @@ export const Hero: React.FC<HeroProps> = ({ onShopClick, onEnquireClick }) => {
               <ArrowDown className="size-4" />
             </LinkBrassSweep>
 
-            <button
-              onClick={onEnquireClick}
+            <a
+              href="/consultation"
+              onClick={(e) => {
+                e.preventDefault();
+                onEnquireClick();
+              }}
               className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium tracking-wide text-[#EFEAE0] border border-[#EFEAE0]/30 rounded-md hover:border-[#A9803E] hover:text-[#A9803E] transition-colors"
             >
-              <span>Enquire for your property</span>
+              <span>Book a free styling visit</span>
               <ArrowUpRight className="size-4" />
-            </button>
+            </a>
           </div>
 
           {/* Interactive Skiper 59 Craft Inspector Trigger */}

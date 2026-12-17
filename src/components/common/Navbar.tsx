@@ -6,9 +6,10 @@ import { cn } from "@/src/lib/utils";
 
 interface NavbarProps {
   onOpenEnquiry: () => void;
+  onNavigateConsultation?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry, onNavigateConsultation }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { openDrawer, totalCount } = useEnquiry();
@@ -93,6 +94,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
               className={isScrolled ? "text-[#16261C]" : "text-[#EFEAE0]"}
             >
               Journal
+            </CssLink>
+            <CssLink
+              href="/consultation"
+              onClick={(e) => {
+                if (onNavigateConsultation) {
+                  e.preventDefault();
+                  onNavigateConsultation();
+                }
+              }}
+              className={isScrolled ? "text-[#16261C]" : "text-[#EFEAE0]"}
+            >
+              Free Visit
             </CssLink>
           </nav>
 
@@ -190,6 +203,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
               className="hover:text-[#A9803E] transition-colors"
             >
               Journal
+            </a>
+            <a
+              href="/consultation"
+              onClick={(e) => {
+                setMobileMenuOpen(false);
+                if (onNavigateConsultation) {
+                  e.preventDefault();
+                  onNavigateConsultation();
+                }
+              }}
+              className="text-[#A9803E] hover:text-[#EFEAE0] transition-colors"
+            >
+              Free Styling Visit
             </a>
           </div>
 

@@ -5,9 +5,10 @@ import { isValidEmail, sanitizeTextInput } from "@/src/lib/security";
 
 interface FooterProps {
   onOpen404: () => void;
+  onNavigateConsultation?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpen404, onNavigateConsultation }) => {
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [subscribed, setSubscribed] = useState(false);
@@ -195,6 +196,20 @@ export const Footer: React.FC<FooterProps> = ({ onOpen404 }) => {
               <li>
                 <a href="#instagram-feed" className="hover:text-[#A9803E] transition-colors">
                   Instagram Gallery
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/consultation"
+                  onClick={(e) => {
+                    if (onNavigateConsultation) {
+                      e.preventDefault();
+                      onNavigateConsultation();
+                    }
+                  }}
+                  className="text-[#A9803E] hover:underline transition-colors"
+                >
+                  Free Udaipur Styling Visit
                 </a>
               </li>
               <li>

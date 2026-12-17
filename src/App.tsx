@@ -20,15 +20,50 @@ import { HotelsAndStudios } from "@/src/components/sections/HotelsAndStudios";
 import { InstagramFeed } from "@/src/components/sections/InstagramFeed";
 import { Journal } from "@/src/components/sections/Journal";
 import { FaqSection } from "@/src/components/sections/FaqSection";
+import { ConsultationLandingPage } from "@/src/components/pages/ConsultationLandingPage";
 import { Footer } from "@/src/components/common/Footer";
 import { EnquiryDrawer } from "@/src/components/enquiry/EnquiryDrawer";
 import { PropertyEnquiryModal } from "@/src/components/common/PropertyEnquiryModal";
 import { Custom404Modal } from "@/src/components/common/Custom404Modal";
 
+function isConsultationPath(pathname: string): boolean {
+  const normalized = pathname.replace(/\/+$/, "") || "/";
+  return normalized === "/consultation";
+}
+
 export default function App() {
+  const [route, setRoute] = useState<"home" | "consultation">(() =>
+    typeof window !== "undefined" && isConsultationPath(window.location.pathname)
+      ? "consultation"
+      : "home"
+  );
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [notFoundOpen, setNotFoundOpen] = useState(false);
   const [activeCategoryFilter, setActiveCategoryFilter] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setRoute(isConsultationPath(window.location.pathname) ? "consultation" : "home");
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
+    document.title =
+      route === "consultation"
+        ? "Book a Free Udaipur Styling Visit | The Green Room"
+        : "The Green Room Udaipur | Artificial Plants & Signature Planters";
+  }, [route]);
+
+  const navigateTo = (path: "/" | "/consultation") => {
+    const target = path === "/consultation" ? "consultation" : "home";
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, "", path);
+    }
+    setRoute(target);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   // Smooth Lenis Scroll setup with prefers-reduced-motion check
   useEffect(() => {
@@ -70,6 +105,17 @@ export default function App() {
     scrollToSection("collection");
   };
 
+  if (route === "consultation") {
+    return (
+      <EnquiryProvider>
+        <div className="relative min-h-screen bg-[#EFEAE0] text-[#22201C] font-sans selection:bg-[#A9803E] selection:text-white">
+          <LeafCursor />
+          <ConsultationLandingPage onNavigateHome={() => navigateTo("/")} />
+        </div>
+      </EnquiryProvider>
+    );
+  }
+
   return (
     <EnquiryProvider>
       <div className="relative min-h-screen bg-[#EFEAE0] text-[#22201C] font-sans selection:bg-[#A9803E] selection:text-white">
@@ -77,13 +123,16 @@ export default function App() {
         <LeafCursor />
 
         {/* Sticky Top Bar Contract Navigation */}
-        <Navbar onOpenEnquiry={() => setEnquiryOpen(true)} />
+        <Navbar
+          onOpenEnquiry={() => setEnquiryOpen(true)}
+          onNavigateConsultation={() => navigateTo("/consultation")}
+        />
 
         <main id="main-content">
           {/* Section 1: Hero */}
           <Hero
             onShopClick={() => scrollToSection("collection")}
-            onEnquireClick={() => setEnquiryOpen(true)}
+            onEnquireClick={() => navigateTo("/consultation")}
           />
 
           {/* Section 2: Proof Strip */}
@@ -120,8 +169,11 @@ export default function App() {
           <FaqSection />
         </main>
 
-        {/* Section 12: Footer */}
-        <Footer onOpen404={() => setNotFoundOpen(true)} />
+        {/* Section 13: Footer */}
+        <Footer
+          onOpen404={() => setNotFoundOpen(true)}
+          onNavigateConsultation={() => navigateTo("/consultation")}
+        />
 
         {/* Slide-in Sheet Enquiry Shortlist Drawer */}
         <EnquiryDrawer />
